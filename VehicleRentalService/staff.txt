@@ -1,0 +1,4 @@
+S0001|Yew Hong Zhuo|050459090909|0186787655|yew@gmail.com|What Univercity you Graduate ?|TARC|123456|
+S0002|Gan Shun Quan|050129050275|0172845866|shunquan@gmail.com|What Univercity you Graduate ?|TARC|123456|
+S0003|Sia Chee Yan|057098090545|0989875766|sia@gmail.com|What Univercity you Graduate ?|TARC|123456|
+S0004|Yap Kim Soon|075095876850|0987654321|yap@gmail.com|What Univercity you Graduate ?|TARC|123456|
