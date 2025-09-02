@@ -170,11 +170,19 @@ public class ManageMember {
         return loginId;
     }
 
-    public int memberDetail(int loginId) {
+    public void printHeader() {
+        System.out.println("===================================================================================================================");
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", "ID", "Name", "IC", "Phone Number", "Email");
+        System.out.println("===================================================================================================================");
+    }
+
+    public int memberDetail(int loginId, Member m) {
         int option, x;
         String data;
-        System.out.println("\nMember Detail\n=============");
-        System.out.println(member.get(loginId).toString());
+        System.out.println("\n\t\t\t\t\t\tMember Detail");
+        printHeader();
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n",
+                m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail());
 
         System.out.println("\nModify\n======");
         System.out.println("1. Name");
@@ -294,26 +302,23 @@ public class ManageMember {
     }
 
     public int validation(int min, int max) {
-        int option;
-
+        int option = -1;
         while (true) {
-            System.out.print("\nEnter option (" + min + "-" + max + ") > ");
-
-            if (!scanner.hasNextInt()) {
-                System.out.println("Invalid Enter !");
-                scanner.next();
-            } else {
-                option = scanner.nextInt();
-                scanner.nextLine();
+            try {
+                System.out.print("\nEnter option (" + min + "-" + max + ") > ");
+                option = Integer.parseInt(scanner.nextLine()); 
 
                 if (option < min || option > max) {
-                    System.out.println("Invalid Enter !");
-                } else {
-                    break;
+                    throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
                 }
+                break; 
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
-
         return option;
     }
 
@@ -345,7 +350,7 @@ public class ManageMember {
                     break;
 
                 case 4:
-                    int result = memberDetail(loginId);
+                    int result = memberDetail(loginId, member.get(loginId));
                     if (result == -1) { // delete successful
                         option = 5; // back to menu
                     }

@@ -17,26 +17,23 @@ public class VehicleRentalService {
     }
 
     public static int validation(int min, int max) {
-        int option;
-
+        int option = -1;
         while (true) {
-            System.out.print("Enter option (" + min + "-" + max + ") > ");
-
-            if (!scanner.hasNextInt()) {
-                System.out.println("Invalid Enter !");
-                scanner.next();
-            } else {
-                option = scanner.nextInt();
-                scanner.nextLine();
+            try {
+                System.out.print("\nEnter option (" + min + "-" + max + ") > ");
+                option = Integer.parseInt(scanner.nextLine());
 
                 if (option < min || option > max) {
-                    System.out.println("Invalid Enter !");
-                } else {
-                    break;
+                    throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
                 }
+                break;
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
-
         return option;
     }
 
@@ -44,7 +41,7 @@ public class VehicleRentalService {
 
         int option;
         System.out.println("============================================");
-        System.out.println("Welcome To Recreational Cehicle Service System");
+        System.out.println("Welcome To Recreational Vehicle Service System");
         System.out.println("============================================");
         System.out.println("1. Member");
         System.out.println("2. Staff");
@@ -69,10 +66,10 @@ public class VehicleRentalService {
     }
 
     public static void main(String[] args) {
-        ManageMember manageMember = new ManageMember();     
+        ManageMember manageMember = new ManageMember();
         ManageStaff manageStaff = new ManageStaff();
         int mainMenuOption, loginMenuOption;      // 1=Login,2=Register,3=Forgot,4=Exit
-        int loginId;                                        
+        int loginId;
 
         do {
             mainMenuOption = mainMenu();
@@ -117,7 +114,7 @@ public class VehicleRentalService {
                             case 1:
                                 loginId = manageStaff.staffLogin();
                                 if (loginId != -1) {
-                                     manageStaff.staffMenu(loginId);
+                                    manageStaff.staffMenu(loginId);
 //                                    manageStaff.staffMenu(loginId, inventory, bank, order, purchase);
                                 } else {
                                     System.out.println("Login Unsuccessful!!");
