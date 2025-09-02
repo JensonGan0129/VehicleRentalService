@@ -6,10 +6,12 @@ import java.util.Scanner;
 public class ManageStaff {
 
     private ArrayList<Staff> staff = new ArrayList<>();
+    private ArrayList<Member> member = new ArrayList<>();
     private Scanner scanner = new Scanner(System.in);
 
     public ManageStaff() {
         staff = TextFile.loadStaff();
+        member = TextFile.loadMember();
     }
 
     public int staffLogin() {
@@ -341,61 +343,348 @@ public class ManageStaff {
     public void manageMember() {
         int option;
 
-        System.out.println("\nManage Menu");
-        System.out.println("1. All Member Details");
-        System.out.println("2. Search Member");
-        System.out.println("3. Modify Member Details");
-        System.out.println("4. History Of Rentr");
-        System.out.println("5. Delete Member");
-        System.out.println("6. Back");
+        do {
+            System.out.println("\n======================================");
+            System.out.println("\tManage Member Menu");
+            System.out.println("======================================");
+            System.out.println("1. All Member Details");
+            System.out.println("2. Search Member");
+            System.out.println("3. Modify Member Details");
+            System.out.println("4. History Of Rentr");
+            System.out.println("5. Delete Member");
+            System.out.println("6. Back");
 
-        option = validation(1, 5);
+            option = validation(1, 6);
+
+            switch (option) {
+                case 1:
+                    displayAllMember();
+                    break;
+                case 2:
+                    searchMember();
+                    break;
+                case 3:
+                    modifyMemberDetail();
+                    break;
+                case 4:
+                    // diaplay history of rent
+                    break;
+                case 5:
+                    deleteMemberAccount();
+                    break;
+                case 6:
+                    System.out.println("Back");
+                    break;
+            }
+        } while (option != 6);
+    }
+
+    public void displayAllMember() {
+        System.out.println("\t\t\t\t\t\tAll Member Details");
+        System.out.println("===================================================================================================================");
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", "ID", "Name", "IC", "Phone Number", "Email");
+        System.out.println("===================================================================================================================");
+        for (Member m : member) {
+            System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail());
+        }
+
+        System.out.print("\nPress ENTER to return to menu.....");
+        scanner.nextLine();
+    }
+
+    public void searchMember() {
+        int option;
+        System.out.println("\n==================================");
+        System.out.println("\tSearch Member Details");
+        System.out.println("==================================");
+        System.out.println("1. Search Main Details");
+        System.out.println("2. Search by Member ID");
+        System.out.println("3. Search by Name");
+        System.out.println("4. Search by IC");
+        System.out.println("5. Search by Phone Number");
+        System.out.println("6. Search by Email");
+        System.out.println("7. Back");
+
+        option = validation(1, 7);
+        boolean found = false;
+        String keyword;
 
         switch (option) {
             case 1:
-                //all member details
+                System.out.print("Enter Main Details (e.g. Phone Number, IC, Name...): ");
+                keyword = scanner.nextLine().trim().toLowerCase();
+                System.out.println("\nSearch Result: ");
+                printHeader();
+                for (Member m : member) {
+                    if (m.getMemberId().toLowerCase().contains(keyword)
+                            || m.getName().toLowerCase().contains(keyword)
+                            || m.getIc().toLowerCase().contains(keyword)
+                            || m.getPhoneNo().toLowerCase().contains(keyword)
+                            || m.getEmail().toLowerCase().contains(keyword)) {
+                        printMember(m);
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    System.out.println("No member found with that details.");
+                }
+                System.out.print("Press ENTER To Back...");
+                scanner.nextLine();
                 break;
-            case 2:
-                //search member
+
+            case 2: //  Search by ID
+                System.out.print("Enter Member ID: ");
+                keyword = scanner.nextLine().trim().toLowerCase();
+                System.out.println("\nSearch Result: ");
+                printHeader();
+                for (Member m : member) {
+                    if (m.getMemberId().toLowerCase().contains(keyword)) {
+                        printMember(m);
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    System.out.println("No member found with that ID.");
+                }
+                System.out.print("Press ENTER To Back...");
+                scanner.nextLine();
                 break;
-            case 3:
-                //modify member details
+
+            case 3: // Search by Name
+                System.out.print("Enter Name: ");
+                keyword = scanner.nextLine().trim().toLowerCase();
+                System.out.println("\nSearch Result: ");
+                printHeader();
+                for (Member m : member) {
+                    if (m.getName().toLowerCase().contains(keyword)) {
+                        printMember(m);
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    System.out.println("No member found with that name.");
+                }
+                System.out.print("Press ENTER To Back...");
+                scanner.nextLine();
                 break;
-            case 4:
-                // diaplay history of rent
+
+            case 4: // Search by IC
+                System.out.print("Enter IC: ");
+                keyword = scanner.nextLine().trim().toLowerCase();
+                System.out.println("\nSearch Result: ");
+                printHeader();
+                for (Member m : member) {
+                    if (m.getIc().toLowerCase().contains(keyword)) {
+                        printMember(m);
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    System.out.println("No member found with that IC.");
+                }
+                System.out.print("Press ENTER To Back...");
+                scanner.nextLine();
                 break;
-            case 5:
-                //delete member
+
+            case 5: // Search by Phone
+                System.out.print("Enter Phone Number: ");
+                keyword = scanner.nextLine().trim().toLowerCase();
+                System.out.println("\nSearch Result: ");
+                printHeader();
+                for (Member m : member) {
+                    if (m.getPhoneNo().toLowerCase().contains(keyword)) {
+                        printMember(m);
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    System.out.println("No member found with that phone number.");
+                }
+                System.out.print("Press ENTER To Back...");
+                scanner.nextLine();
                 break;
-            case 6:
-                System.out.println("Back");
+
+            case 6: // Search by Email
+                System.out.print("Enter Email: ");
+                keyword = scanner.nextLine().trim().toLowerCase();
+                System.out.println("\nSearch Result: ");
+                printHeader();
+                for (Member m : member) {
+                    if (m.getEmail().toLowerCase().contains(keyword)) {
+                        printMember(m);
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    System.out.println("No member found with that email.");
+                }
+                System.out.print("Press ENTER To Back...");
+                scanner.nextLine();
+                break;
+
+            case 7:
+                System.out.println("Back Now...");
                 break;
         }
-
     }
 
-    public int validation(int min, int max) {
-        int option;
+    //modify member details,information
+    public void modifyMemberDetail() {
+        boolean found = false;
+        System.out.print("Please Enter The Member ID You Want To Modify: ");
+        String keyword = scanner.nextLine().trim().toLowerCase();
 
-        while (true) {
-            System.out.print("Enter option (" + min + "-" + max + ") > ");
+        for (int i = 0; i < member.size(); i++) {
+            Member m = member.get(i);
+            if (m.getMemberId().toLowerCase().equals(keyword)) {
+                found = true;
 
-            if (!scanner.hasNextInt()) {
-                System.out.println("Invalid Enter !");
-                scanner.next();
-            } else {
-                option = scanner.nextInt();
-                scanner.nextLine();
+                System.out.println("\nSearch Result: ");
+                printHeader();
+                printMember(m);
 
-                if (option < min || option > max) {
-                    System.out.println("Invalid Enter !");
-                } else {
-                    break;
-                }
+                int option;
+                String data;
+                do {
+                    System.out.println("\nModify Member (Staff Mode)\n==========================");
+                    System.out.println("1. Name");
+                    System.out.println("2. IC");
+                    System.out.println("3. Phone Number");
+                    System.out.println("4. Email");
+                    System.out.println("5. Back");
+                    option = validation(1, 5);
+
+                    switch (option) {
+                        case 1: // Name
+                            do {
+                                data = modifyString("Name");
+                                if (data.trim().isEmpty()) {
+                                    System.out.println("Name cannot be empty!");
+                                }
+                            } while (data.trim().isEmpty());
+                            m.setName(data);
+                            System.out.println("Modify Successful!! \n New Name: " + m.getName());
+                            break;
+
+                        case 2: // IC
+                            do {
+                                data = modifyString("IC");
+                                if (!data.matches("\\d{12}")) {
+                                    System.out.println("Invalid IC. Must be exactly 12 digits.");
+                                }
+                            } while (!data.matches("\\d{12}"));
+                            m.setIc(data);
+                            System.out.println("Modify Successful!! \nNew IC: " + m.getIc());
+                            break;
+
+                        case 3: // Phone
+                            do {
+                                data = modifyString("Phone Number");
+                                if (!data.matches("\\d{10,11}")) {
+                                    System.out.println("Invalid Phone Number. Must be 10 or 11 digits.");
+                                }
+                            } while (!data.matches("\\d{10,11}"));
+                            m.setPhoneNo(data);
+                            System.out.println("Modify Successful!! \nNew Phone Number: " + m.getPhoneNo());
+                            break;
+
+                        case 4: // Email
+                            do {
+                                data = modifyString("Email");
+                                if (!(data.contains("@") && data.endsWith(".com"))) {
+                                    System.out.println("Invalid Email. Must contain '@' and end with '.com'.");
+                                }
+                            } while (!(data.contains("@") && data.endsWith(".com")));
+                            m.setEmail(data);
+                            System.out.println("Modify Successful!! \nNew Email: " + m.getEmail());
+                            break;
+
+                        case 5:
+                            System.out.println("Returning to staff menu...");
+                            break;
+                    }
+                    TextFile.writeMember(member);
+                } while (option != 5);
+
+                break;
             }
         }
 
-        return option;
+        if (!found) {
+            System.out.println("No member found with that ID.");
+        }
     }
 
+    //staff delete member account
+    public void deleteMemberAccount() {
+        System.out.print("Please Enter The Member ID You Want To Delete: ");
+        String memberId = scanner.nextLine().trim().toLowerCase();
+
+        Member target = null;
+        int index = -1;
+
+        // find member
+        for (int i = 0; i < member.size(); i++) {
+            if (member.get(i).getMemberId().toLowerCase().equals(memberId)) {
+                target = member.get(i);
+                index = i;
+                break;
+            }
+        }
+
+        if (target == null) {
+            System.out.println("\nNo member found with that ID.");
+            return;
+        }
+
+        System.out.println("\nMember Found:");
+        printHeader();
+        printMember(target);
+
+        // confirm delete
+        System.out.print("\nAre you sure you want to delete this member? (1 = Yes, 0 = No): ");
+        int option = validation(0, 1);
+
+        if (option == 1) {
+            member.remove(index);
+            System.out.println("Member deleted successfully.");
+            TextFile.writeMember(member);
+        } else {
+            System.out.println("Deletion cancelled.");
+        }
+
+    }
+
+    public void printHeader() {
+        System.out.println("===================================================================================================================");
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", "ID", "Name", "IC", "Phone Number", "Email");
+        System.out.println("===================================================================================================================");
+    }
+
+    //print member details
+    public void printMember(Member m) {
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n",
+                m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail());
+    }
+
+    public int validation(int min, int max) {
+        int option = -1;
+        while (true) {
+            try {
+                System.out.print("\nEnter option (" + min + "-" + max + ") > ");
+                option = Integer.parseInt(scanner.nextLine());
+
+                if (option < min || option > max) {
+                    throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
+                }
+                break;
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+        return option;
+    }
 }
