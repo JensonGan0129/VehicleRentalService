@@ -297,7 +297,7 @@ public class ManageStaff {
             System.out.println("\nWelcome " + staff.get(loginId).getName());
             System.out.println("===========================");
             System.out.println("1. Manage Member");
-            System.out.println("2. ");
+            System.out.println("2. Vehicle");
             System.out.println("3. ");
             System.out.println("4. Staff Details");
             System.out.println("5. Logout");
@@ -310,7 +310,8 @@ public class ManageStaff {
                     break;
 
                 case 2:
-
+                    ManageVehicle ma = new ManageVehicle();
+                    ma.vehicleMenu();
                     break;
 
                 case 3:
