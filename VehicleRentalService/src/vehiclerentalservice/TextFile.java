@@ -50,7 +50,7 @@ class TextFile {
                 String line = reader.nextLine();
                 String[] data = line.split("\\|");
 
-                 if (data.length >= 8) {
+                if (data.length >= 8) {
                     String id = data[0];
                     String name = data[1];
                     String ic = data[2];
@@ -109,6 +109,59 @@ class TextFile {
             myWriter.close();
         } catch (IOException e) {
             System.out.println("Problem write file.");
+            e.printStackTrace();
+        }
+    }
+
+    // 读取 vehicles.txt
+    public static ArrayList<Vehicle> loadVehicles() {
+        ArrayList<Vehicle> vehicles = new ArrayList<>();
+        try {
+            File file = new File("vehicles.txt");
+            Scanner reader = new Scanner(file);
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                String[] data = line.split("\\|");
+                if (data.length >= 7) { 
+                    String id = data[0];
+                    String brand = data[1];
+                    String model = data[2];
+                    double price = Double.parseDouble(data[3]);
+                    String type = data[4]; 
+                    boolean feature = Boolean.parseBoolean(data[5]);
+                    boolean available = Boolean.parseBoolean(data[6]); 
+
+                    if (type.equalsIgnoreCase("Standard")) {
+                        vehicles.add(new StandardCamperVan(id, brand, model, price, feature, available));
+                    } else if (type.equalsIgnoreCase("Luxury")) {
+                        vehicles.add(new LuxuryCamperVan(id, brand, model, price, feature, available));
+                    }
+                }
+            }
+            reader.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("vehicles.txt not found, starting with empty list.");
+        }
+        return vehicles;
+    }
+
+    public static void writeVehicles(ArrayList<Vehicle> vehicles) {
+        try {
+            FileWriter writer = new FileWriter("vehicles.txt");
+            for (Vehicle v : vehicles) {
+                if (v instanceof StandardCamperVan) {
+                    StandardCamperVan sc = (StandardCamperVan) v;
+                    writer.write(sc.getVehicleID() + "|" + sc.getBrand() + "|" + sc.getModel() + "|"
+                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + "\n");
+                } else if (v instanceof LuxuryCamperVan) {
+                    LuxuryCamperVan lc = (LuxuryCamperVan) v;
+                    writer.write(lc.getVehicleID() + "|" + lc.getBrand() + "|" + lc.getModel() + "|"
+                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() + "\n");
+                }
+            }
+            writer.close();
+        } catch (IOException e) {
+            System.out.println("Error writing to vehicles.txt");
             e.printStackTrace();
         }
     }
