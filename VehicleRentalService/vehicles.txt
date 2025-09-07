@@ -1,22 +1,20 @@
-V0001|Toyota|HiAce|180.0|Standard|true|true
-V0002|Volkswagen|Transporter|150.5|Standard|false|true
-V0003|Mercedes|Sprinter|350.0|Luxury|true|true
-V0004|Ford|Transit|200.0|Standard|true|false
-V0005|Volvo|XC90|420.0|Luxury|false|true
-V0006|Nissan|Navara|160.8|Standard|false|true
-V0007|BMW|X5|450.0|Luxury|true|true
-V0008|Hyundai|Starex|190.0|Standard|true|true
-V0009|Audi|Q7|480.0|Luxury|false|false
-V0010|Kia|Carnival|175.3|Standard|false|true
-V0011|Lexus|LX|520.0|Luxury|true|true
-V0012|Mazda|BT-50|168.5|Standard|true|false
-V0013|Land Rover|Discovery|490.0|Luxury|false|true
-V0014|Honda|Odyssey|195.0|Standard|false|false
-V0015|Jaguar|F-Pace|510.0|Luxury|true|true
-V0016|Subaru|Outback|185.0|Standard|true|true
-V0017|Tesla|Model X|550.0|Luxury|true|true
-V0018|Mitsubishi|L200|172.6|Standard|false|true
-V0019|Cadillac|Escalade|580.0|Luxury|false|false
-V0020|Chevrolet|Colorado|165.0|Standard|true|true
-V2902|daiudpoqidad|diwaiodaidjaidujaio|199.0|Standard|true|true
-V9999|jjdkajdpjdad|ajdfjdajdkwjdkljd|122.0|Luxury|true|true
+C0001|Toyota|HiAce Camper|180.0|Standard|true|true
+C0002|Volkswagen|California|220.5|Standard|false|true
+C0003|Mercedes|Marco Polo|350.0|Luxury|true|true
+C0004|Ford|Transit Custom Nugget|200.0|Standard|true|false
+C0005|Volvo|XC90 Camper Edition|420.0|Luxury|false|true
+C0006|Nissan|NV300 Camper|160.8|Standard|false|true
+C0007|BMW|X5 Adventure Van|450.0|Luxury|true|true
+C0008|Hyundai|Starex Camper|190.0|Standard|true|true
+C0009|Audi|Q7 Expedition|480.0|Luxury|false|false
+C0010|Kia|Carnival Camper|175.3|Standard|false|true
+C0011|Lexus|LX Camper|520.0|Luxury|true|true
+C0012|Mazda|Bongo Friendee|168.5|Standard|true|false
+C0013|Land Rover|Discovery Camper|490.0|Luxury|false|true
+C0014|Honda|Stepwgn PopTop|195.0|Standard|false|false
+C0015|Jaguar|F-Pace Camper|510.0|Luxury|true|true
+C0016|Subaru|Outback Camper|185.0|Standard|true|true
+C0017|Tesla|CyberVan|550.0|Luxury|true|true
+C0018|Mitsubishi|Delica Camper|172.6|Standard|false|true
+C0019|Cadillac|Escalade Camper|580.0|Luxury|false|false
+C0020|Chevrolet|Astro Camper|165.0|Standard|true|true
