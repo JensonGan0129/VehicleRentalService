@@ -18,3 +18,4 @@ C0017|Tesla|CyberVan|550.0|Luxury|true|true
 C0018|Mitsubishi|Delica Camper|172.6|Standard|false|true
 C0019|Cadillac|Escalade Camper|580.0|Luxury|false|false
 C0020|Chevrolet|Astro Camper|165.0|Standard|true|true
+V0001|BM|Tesla|700.0|Luxury|true|true
