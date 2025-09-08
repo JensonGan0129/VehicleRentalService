@@ -113,7 +113,7 @@ class TextFile {
         }
     }
 
-    // 读取 vehicles.txt
+    // read vehicles.txt
     public static ArrayList<Vehicle> loadVehicles() {
         ArrayList<Vehicle> vehicles = new ArrayList<>();
         try {
