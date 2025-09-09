@@ -101,9 +101,17 @@ class TextFile {
         try {
             FileWriter myWriter = new FileWriter("staff.txt");
 
-            for (int i = 0; i < staff.size(); i++) {
-                myWriter.write(staff.get(i).getStaffId() + "|" + staff.get(i).getPassword() + "|" + staff.get(i).getName() + "|"
-                        + staff.get(i).getQuestion() + "|" + staff.get(i).getAnswer() + "|\n");
+             for (int i = 0; i < staff.size(); i++) {
+                myWriter.write(
+                        staff.get(i).getStaffId() + "|"
+                        + staff.get(i).getName() + "|"
+                        + staff.get(i).getIc() + "|"
+                        + staff.get(i).getPhoneNo() + "|"
+                        + staff.get(i).getEmail() + "|"
+                        + staff.get(i).getQuestion() + "|"
+                        + staff.get(i).getAnswer() + "|"
+                        + staff.get(i).getPassword() + "|\n"
+                );
             }
 
             myWriter.close();
