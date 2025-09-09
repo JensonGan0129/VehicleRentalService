@@ -1,16 +1,16 @@
 package vehiclerentalservice;
 
-public class Person {
+public abstract class Person {
     
-    private String id;
-    private String name;
-    private String ic;
-    private String phoneNo;
-    private String email;
-    private String question;
-    private String answer;
-    private String password;
-
+    protected String id;
+    protected String name;
+    protected String ic;
+    protected String phoneNo;
+    protected String email;
+    protected String question;
+    protected String answer;
+    protected String password;
+    
     public Person(String id, String name, String ic, String phoneNo, String email, 
                   String question, String answer, String password) {
         this.id = id;
@@ -23,6 +23,10 @@ public class Person {
         this.password = password;
     }
 
+
+    public abstract String getUserType();
+
+ 
     public String getId() {
         return id;
     }
@@ -85,10 +89,6 @@ public class Person {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public String getUserType() {
-        return "Person";
     }
 
     @Override
