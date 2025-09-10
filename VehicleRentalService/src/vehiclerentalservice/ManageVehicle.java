@@ -1,8 +1,11 @@
 package vehiclerentalservice;
+
 import java.util.ArrayList;
 import java.util.Scanner;
+import static vehiclerentalservice.VehicleRentalService.scanner;
 
 public class ManageVehicle {
+
     private ArrayList<Vehicle> vehicles;
     private Scanner scanner;
     private static final double MAX_PRICE = 1000.0;
@@ -202,25 +205,25 @@ public class ManageVehicle {
             System.out.println("4. Sort by Availability");
             System.out.println("0. Back to Main Menu");
             System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+            choice = VehicleRentalService.validation(0, 4);
             switch (choice) {
                 case 1:
-                    VehicleSorter.sortByID(vehicles);
+                    sortByID(vehicles);
                     System.out.println("\n--- Vehicles Sorted by ID ---");
                     displayList(vehicles);
                     break;
                 case 2:
-                    VehicleSorter.sortByPrice(vehicles);
+                    sortByPrice(vehicles);
                     System.out.println("\n--- Vehicles Sorted by Price ---");
                     displayList(vehicles);
                     break;
                 case 3:
-                    VehicleSorter.sortByBrand(vehicles);
+                    sortByBrand(vehicles);
                     System.out.println("\n--- Vehicles Sorted by Brand ---");
                     displayList(vehicles);
                     break;
                 case 4:
-                    VehicleSorter.sortByAvailability(vehicles);
+                    sortByAvailability(vehicles);
                     System.out.println("\n--- Vehicles Sorted by Availability ---");
                     displayList(vehicles);
                     break;
@@ -233,55 +236,53 @@ public class ManageVehicle {
         } while (choice != 0);
     }
 
-    public class VehicleSorter {
-        // Sort by ID
-        public static void sortByID(ArrayList<Vehicle> list) {
-            for (int i = 0; i < list.size() - 1; i++) {
-                for (int j = 0; j < list.size() - i - 1; j++) {
-                    if (list.get(j).getVehicleID().compareToIgnoreCase(list.get(j + 1).getVehicleID()) > 0) {
-                        Vehicle temp = list.get(j);
-                        list.set(j, list.get(j + 1));
-                        list.set(j + 1, temp);
-                    }
+    // Sort by ID
+    public static void sortByID(ArrayList<Vehicle> list) {
+        for (int i = 0; i < list.size() - 1; i++) {
+            for (int j = 0; j < list.size() - i - 1; j++) {
+                if (list.get(j).getVehicleID().compareToIgnoreCase(list.get(j + 1).getVehicleID()) > 0) {
+                    Vehicle temp = list.get(j);
+                    list.set(j, list.get(j + 1));
+                    list.set(j + 1, temp);
                 }
             }
         }
+    }
 
-        // Sort by Price (Low -> High)
-        public static void sortByPrice(ArrayList<Vehicle> list) {
-            for (int i = 0; i < list.size() - 1; i++) {
-                for (int j = 0; j < list.size() - i - 1; j++) {
-                    if (list.get(j).getPricePerDay() > list.get(j + 1).getPricePerDay()) {
-                        Vehicle temp = list.get(j);
-                        list.set(j, list.get(j + 1));
-                        list.set(j + 1, temp);
-                    }
+    // Sort by Price (Low -> High)
+    public static void sortByPrice(ArrayList<Vehicle> list) {
+        for (int i = 0; i < list.size() - 1; i++) {
+            for (int j = 0; j < list.size() - i - 1; j++) {
+                if (list.get(j).getPricePerDay() > list.get(j + 1).getPricePerDay()) {
+                    Vehicle temp = list.get(j);
+                    list.set(j, list.get(j + 1));
+                    list.set(j + 1, temp);
                 }
             }
         }
+    }
 
-        // Sort by Brand
-        public static void sortByBrand(ArrayList<Vehicle> list) {
-            for (int i = 0; i < list.size() - 1; i++) {
-                for (int j = 0; j < list.size() - i - 1; j++) {
-                    if (list.get(j).getBrand().compareToIgnoreCase(list.get(j + 1).getBrand()) > 0) {
-                        Vehicle temp = list.get(j);
-                        list.set(j, list.get(j + 1));
-                        list.set(j + 1, temp);
-                    }
+    // Sort by Brand
+    public static void sortByBrand(ArrayList<Vehicle> list) {
+        for (int i = 0; i < list.size() - 1; i++) {
+            for (int j = 0; j < list.size() - i - 1; j++) {
+                if (list.get(j).getBrand().compareToIgnoreCase(list.get(j + 1).getBrand()) > 0) {
+                    Vehicle temp = list.get(j);
+                    list.set(j, list.get(j + 1));
+                    list.set(j + 1, temp);
                 }
             }
         }
+    }
 
-        // Sort by Availability (Available > Not Available)
-        public static void sortByAvailability(ArrayList<Vehicle> list) {
-            for (int i = 0; i < list.size() - 1; i++) {
-                for (int j = 0; j < list.size() - i - 1; j++) {
-                    if (!list.get(j).isAvailable() && list.get(j + 1).isAvailable()) {
-                        Vehicle temp = list.get(j);
-                        list.set(j, list.get(j + 1));
-                        list.set(j + 1, temp);
-                    }
+    // Sort by Availability (Available > Not Available)
+    public static void sortByAvailability(ArrayList<Vehicle> list) {
+        for (int i = 0; i < list.size() - 1; i++) {
+            for (int j = 0; j < list.size() - i - 1; j++) {
+                if (!list.get(j).isAvailable() && list.get(j + 1).isAvailable()) {
+                    Vehicle temp = list.get(j);
+                    list.set(j, list.get(j + 1));
+                    list.set(j + 1, temp);
                 }
             }
         }
