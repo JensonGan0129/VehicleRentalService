@@ -185,7 +185,7 @@ public class ManageVehicle {
         String confirm = scanner.nextLine().trim().toLowerCase();
         if (confirm.equals("y")) {
             vehicles.remove(v);
-            TextFile.writeVehicles(vehicles); // ✅ Save to file
+            TextFile.writeVehicles(vehicles); //  Save to file
             System.out.println("Vehicle deleted successfully!");
         } else {
             System.out.println("Delete cancelled.");
@@ -389,10 +389,10 @@ public class ManageVehicle {
     }
 
     private boolean isValidVehicleID(String id) {
-        if (!id.matches("[V][0-9]{4}")) {
+        if (!id.matches("[C][0-9]{4}")) {
             return false;
         }
-        if (id.charAt(0) == 'V') {
+        if (id.charAt(0) == 'C') {
             int number = Integer.parseInt(id.substring(1));
             return number <= 9999; // max number is 9999
         }

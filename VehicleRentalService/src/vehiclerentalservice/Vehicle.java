@@ -61,10 +61,6 @@ public abstract class Vehicle {
         this.available = (availableInt == 1);
     }
 
-    public void setAvailable(boolean available) {
-        this.available = available;
-    }
-
     private String formatString(String str, int maxLength) {
         if (str.length() > maxLength) {
             return str.substring(0, maxLength - 3) + "..."; 
