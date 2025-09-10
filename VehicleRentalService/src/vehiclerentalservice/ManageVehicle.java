@@ -1,12 +1,17 @@
 package vehiclerentalservice;
 
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 import static vehiclerentalservice.VehicleRentalService.scanner;
 
 public class ManageVehicle {
 
     private ArrayList<Vehicle> vehicles;
+    private ArrayList<Rental> rentals;
     private Scanner scanner;
     private static final double MAX_PRICE = 1000.0;
     private static final double MIN_PRICE = 100.0;
@@ -14,6 +19,7 @@ public class ManageVehicle {
     public ManageVehicle() {
         scanner = new Scanner(System.in);
         vehicles = TextFile.loadVehicles();
+        rentals = TextFile.loadRentals();
     }
 
     public void addVehicle() {
@@ -363,6 +369,116 @@ public class ManageVehicle {
         System.out.printf("Average Price/Day      : RM %.2f%n", averagePrice);
     }
 
+    public void vehicleRentalReport(ArrayList<Rental> rentals) {
+        System.out.println("\n================ VEHICLE RENTAL SUMMARY REPORT ================");
+        System.out.printf("%-8s | %-15s | %-18s | %-13s | %-15s | %-12s%n",
+                "ID", "Brand", "Model", "Times Rented", "Total Revenue", "Last Rented");
+        System.out.println("--------------------------------------------------------------------------------------------");
+
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        for (Vehicle v : vehicles) {
+            String vid = v.getVehicleID();
+            int count = 0;
+            double revenue = 0.0;
+            LocalDate lastDate = null;
+            for (Rental r : rentals) {
+                if (r.getVehicleID().equalsIgnoreCase(vid)) {
+                    count++;
+                    revenue += r.getTotalAmount();
+                    if (lastDate == null || r.getEndDate().isAfter(lastDate)) {
+                        lastDate = r.getEndDate();
+                    }
+                }
+            }
+            String lastRented = (lastDate == null) ? "N/A" : lastDate.format(fmt);
+
+            System.out.printf("%-8s | %-15s | %-18s | %-13d | RM%-13.2f | %-12s%n",
+                    vid,
+                    v.getBrand().length() > 15 ? v.getBrand().substring(0, 12) + "..." : v.getBrand(),
+                    v.getModel().length() > 18 ? v.getModel().substring(0, 15) + "..." : v.getModel(),
+                    count,
+                    revenue,
+                    lastRented);
+        }
+
+        // ====== 每月租赁直方图（不用 Map） ======
+        System.out.println("\n================ MONTHLY RENTAL HISTOGRAM ================");
+
+        if (rentals == null || rentals.isEmpty()) {
+            System.out.println("No rentals available to build histogram.");
+            return;
+        }
+
+        // 1. 找最早、最晚的 YearMonth
+        YearMonth minYM = YearMonth.from(rentals.get(0).getStartDate());
+        YearMonth maxYM = minYM;
+        for (Rental r : rentals) {
+            YearMonth ym = YearMonth.from(r.getStartDate());
+            if (ym.isBefore(minYM)) {
+                minYM = ym;
+            }
+            if (ym.isAfter(maxYM)) {
+                maxYM = ym;
+            }
+        }
+
+        // 2. 建立月份列表
+        ArrayList<YearMonth> months = new ArrayList<>();
+        YearMonth cur = minYM;
+        while (!cur.isAfter(maxYM)) {
+            months.add(cur);
+            cur = cur.plusMonths(1);
+        }
+
+        // 3. 对应的计数列表
+        ArrayList<Integer> counts = new ArrayList<>(Collections.nCopies(months.size(), 0));
+        for (Rental r : rentals) {
+            YearMonth ym = YearMonth.from(r.getStartDate());
+            int idx = months.indexOf(ym); // 找到对应位置
+            if (idx != -1) {
+                counts.set(idx, counts.get(idx) + 1);
+            }
+        }
+
+        // 4. 打印直方图
+        int maxCount = 0;
+        for (int c : counts) {
+            if (c > maxCount) {
+                maxCount = c;
+            }
+        }
+        
+        int colWidth = 10;
+        for (int level = maxCount; level >= 1; level--) {
+            StringBuilder line = new StringBuilder();
+//            line.append(String.format("%2d | ", level)); // 左边的 y 轴
+            for (int c : counts) {
+                String cell = (c >= level) ? "*" : " ";
+                line.append(padCenter(cell, colWidth));
+            }
+            System.out.println(line);
+        }
+
+        // 分隔线
+        System.out.println("-".repeat(colWidth * months.size()));
+
+        // 打印月份标签
+        DateTimeFormatter monthFmt = DateTimeFormatter.ofPattern("MM/yyyy");
+        StringBuilder monthLine = new StringBuilder();
+        for (YearMonth ym : months) {
+            monthLine.append(padCenter(ym.format(monthFmt), colWidth));
+        }
+        System.out.println(monthLine);
+
+        // 打印数字
+        StringBuilder countLine = new StringBuilder();
+        for (int c : counts) {
+            countLine.append(padCenter(String.valueOf(c), colWidth));
+        }
+        System.out.println(countLine);
+    }
+
     public static boolean isDuplicateID(ArrayList<Vehicle> vehicles, String id) {
         for (Vehicle v : vehicles) {
             if (v.getVehicleID().equalsIgnoreCase(id)) {
@@ -398,6 +514,40 @@ public class ManageVehicle {
             return number <= 9999; // max number is 9999
         }
         return true;
+    }
+
+    private String padCenter(String s, int width) {
+        if (s == null) {
+            s = "";
+        }
+        if (s.length() >= width) {
+            return s.substring(0, width);
+        }
+        int totalPadding = width - s.length();
+        int left = totalPadding / 2;
+        int right = totalPadding - left;
+        return " ".repeat(left) + s + " ".repeat(right);
+    }
+
+    public void reportMenu() {
+        int option;
+        do {
+            System.out.println("\n====== Report Management ======");
+            System.out.println("1. Report Inventory");
+            System.out.println("2. Report Rental Report");
+            System.out.println("3. Back");
+            option = VehicleRentalService.validation(1, 3);
+            switch (option) {
+                case 1:
+                    generateSummaryReport();
+                    break;
+                case 2:
+                    vehicleRentalReport(rentals);
+                    break;
+                case 0:
+                    break;
+            }
+        } while (option != 3);
     }
 
     public void vehicleMenu() {
@@ -437,7 +587,7 @@ public class ManageVehicle {
                     sortMenu();
                     break;
                 case 8:
-                    generateSummaryReport();
+                    reportMenu();
                     break;
                 case 9:
                     break;
