@@ -338,15 +338,20 @@ public class ManageMember {
 
             switch (option) {
                 case 1:
-
+                    ManageRental manageRental = new ManageRental();
+                    manageRental.rentalMenu(member.get(loginId).getMemberId());
                     break;
 
                 case 2:
-
+                    ManageRental manageRental2 = new ManageRental();
+                    manageRental2.displayRentalHistory(member.get(loginId).getMemberId());
+                    back();
                     break;
 
                 case 3:
-
+                    // Bank functionality - you can implement later
+                    System.out.println("Bank functionality - Coming Soon!");
+                    back();
                     break;
 
                 case 4:

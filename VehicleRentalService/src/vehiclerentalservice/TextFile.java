@@ -1,11 +1,11 @@
 package vehiclerentalservice;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 class TextFile {
 
@@ -101,7 +101,7 @@ class TextFile {
         try {
             FileWriter myWriter = new FileWriter("staff.txt");
 
-             for (int i = 0; i < staff.size(); i++) {
+            for (int i = 0; i < staff.size(); i++) {
                 myWriter.write(
                         staff.get(i).getStaffId() + "|"
                         + staff.get(i).getName() + "|"
@@ -130,14 +130,14 @@ class TextFile {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
                 String[] data = line.split("\\|");
-                if (data.length >= 7) { 
+                if (data.length >= 7) {
                     String id = data[0];
                     String brand = data[1];
                     String model = data[2];
                     double price = Double.parseDouble(data[3]);
-                    String type = data[4]; 
+                    String type = data[4];
                     boolean feature = Boolean.parseBoolean(data[5]);
-                    boolean available = Boolean.parseBoolean(data[6]); 
+                    boolean available = Boolean.parseBoolean(data[6]);
 
                     if (type.equalsIgnoreCase("Standard")) {
                         vehicles.add(new StandardCamperVan(id, brand, model, price, feature, available));
@@ -172,5 +172,66 @@ class TextFile {
             System.out.println("Error writing to vehicles.txt");
             e.printStackTrace();
         }
+    }
+
+    public static void writeRentals(ArrayList<Rental> rentals) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter("rentals.txt"))) {
+            for (Rental rental : rentals) {
+                writer.println(rental.toFileString());
+            }
+            System.out.println("Rentals saved successfully.");
+        } catch (IOException e) {
+            System.out.println("Error saving rentals: " + e.getMessage());
+        }
+    }
+
+    public static ArrayList<Rental> loadRentals() {
+        ArrayList<Rental> rentals = new ArrayList<>();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader("rentals.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split("\\|");
+                if (data.length >= 13) {
+                    try {
+                        String rentalID = data[0];
+                        String customerID = data[1];
+                        String customerName = data[2];
+                        String vehicleID = data[3];
+                        String vehicleBrand = data[4];
+                        String vehicleModel = data[5];
+                        LocalDate startDate = LocalDate.parse(data[6], formatter);
+                        LocalDate endDate = LocalDate.parse(data[7], formatter);
+                        int days = Integer.parseInt(data[8]);
+                        double dailyRate = Double.parseDouble(data[9]);
+                        double totalAmount = Double.parseDouble(data[10]);
+                        String status = data[11];
+                        LocalDate actualReturnDate = null;
+                        if (!data[12].equals("null")) {
+                            actualReturnDate = LocalDate.parse(data[12], formatter);
+                        }
+
+                        Rental rental = new Rental(
+                                rentalID, customerID, customerName, vehicleID,
+                                vehicleBrand, vehicleModel, startDate, endDate,
+                                days, dailyRate, totalAmount, status, actualReturnDate
+                        );
+                        rentals.add(rental);
+
+                    } catch (Exception e) {
+                        // 如果某一行数据坏掉，就跳过
+                        // System.out.println("Error parsing rental data: " + e.getMessage());
+                    }
+                }
+            }
+            // System.out.println("Rentals loaded successfully. Total: " + rentals.size());
+        } catch (FileNotFoundException e) {
+            // 不显示任何东西，直接返回空的 rentals 列表
+        } catch (IOException e) {
+            // System.out.println("Error loading rentals: " + e.getMessage());
+        }
+
+        return rentals;
     }
 }
