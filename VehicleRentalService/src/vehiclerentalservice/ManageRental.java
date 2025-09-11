@@ -288,23 +288,33 @@ public class ManageRental {
     }
 
     // Helper method to get rental start date
-    private LocalDate getRentalStartDate() {
+    public LocalDate getRentalStartDate() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate today = LocalDate.now();
 
         while (true) {
-            System.out.print("Enter start date (dd/MM/yyyy) [Today or later]: ");
-            String dateStr = scanner.nextLine().trim();
-
             try {
-                LocalDate date = LocalDate.parse(dateStr, formatter);
-                if (date.isBefore(today)) {
-                    System.out.println("Start date cannot be in the past!");
-                    continue;
+                System.out.print("Enter start date (dd/MM/yyyy) [Today or later]: ");
+                String dateStr = scanner.nextLine().trim();
+
+                if (dateStr.isEmpty()) {
+                    throw new IllegalArgumentException("Date cannot be empty!");
                 }
+
+                LocalDate date = LocalDate.parse(dateStr, formatter);
+
+                if (date.isBefore(today)) {
+                    throw new IllegalArgumentException("Start date cannot be in the past!");
+                }
+
                 return date;
+
             } catch (DateTimeParseException e) {
-                System.out.println("Invalid date format! Please use dd/MM/yyyy");
+                System.out.println("Error: Invalid date format! Please use dd/MM/yyyy (e.g., 25/12/2024)");
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            } catch (Exception e) {
+                System.out.println("Unexpected error: " + e.getMessage());
             }
         }
     }
