@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.io.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
@@ -12,6 +13,8 @@ class TextFile {
     //read member
     public static ArrayList<Member> loadMember() {
         ArrayList<Member> member = new ArrayList<>();
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
         try {
             File prod = new File("member.txt");
             Scanner reader = new Scanner(prod);
@@ -29,7 +32,16 @@ class TextFile {
                     String answer = data[6];
                     String pass = data[7];
 
-                    Member memberTemp = new Member(id, name, ic, phoneNo, email, question, answer, pass);
+                    LocalDateTime registrationDateTime;
+                    if (data.length >= 9 && !data[8].isEmpty()) {
+                        // 如果文件中有注册时间
+                        registrationDateTime = LocalDateTime.parse(data[8], dateTimeFormatter);
+                    } else {
+                        // 如果是旧数据，设为当前时间
+                        registrationDateTime = LocalDateTime.now();
+                    }
+
+                    Member memberTemp = new Member(id, name, ic, phoneNo, email, question, answer, pass, registrationDateTime);
                     member.add(memberTemp);
                 }
             }
@@ -73,6 +85,8 @@ class TextFile {
 
     //write member inside text file
     public static void writeMember(ArrayList<Member> member) {
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
         try {
             FileWriter myWriter = new FileWriter("member.txt");
 
@@ -85,7 +99,8 @@ class TextFile {
                         + member.get(i).getEmail() + "|"
                         + member.get(i).getQuestion() + "|"
                         + member.get(i).getAnswer() + "|"
-                        + member.get(i).getPassword() + "|\n"
+                        + member.get(i).getPassword() + "|"
+                        + member.get(i).getRegistrationDateTime().format(dateTimeFormatter) + "\n" // 添加这一行
                 );
             }
 
@@ -180,8 +195,14 @@ class TextFile {
                 writer.println(rental.toFileString());
             }
             System.out.println("Rentals saved successfully.");
+        } catch (SecurityException e) {
+            System.err.println("Permission denied: Cannot write to rentals.txt");
+            System.err.println("Please check file permissions.");
         } catch (IOException e) {
-            System.out.println("Error saving rentals: " + e.getMessage());
+            System.err.println("File I/O Error: " + e.getMessage());
+            System.err.println("Failed to save rental data. Please try again.");
+        } catch (Exception e) {
+            System.err.println("Unexpected error while saving rentals: " + e.getMessage());
         }
     }
 

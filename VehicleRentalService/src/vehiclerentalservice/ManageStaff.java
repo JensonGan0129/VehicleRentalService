@@ -3,6 +3,10 @@ package vehiclerentalservice;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+
 public class ManageStaff {
 
     private ArrayList<Staff> staff = new ArrayList<>();
@@ -354,9 +358,10 @@ public class ManageStaff {
             System.out.println("3. Modify Member Details");
             System.out.println("4. History Of Renter");
             System.out.println("5. Delete Member");
-            System.out.println("6. Back");
+            System.out.println("6. Filter Memeber By Register Date");
+            System.out.println("7. Back");
 
-            option = validation(1, 6);
+            option = validation(1, 7);
 
             switch (option) {
                 case 1:
@@ -375,10 +380,13 @@ public class ManageStaff {
                     deleteMemberAccount();
                     break;
                 case 6:
+                    filterMembersByRegistrationDate();
+                    break;
+                case 7:
                     System.out.println("Back");
                     break;
             }
-        } while (option != 6);
+        } while (option != 7);
     }
 
     public void displayAllMember() {
@@ -460,6 +468,117 @@ public class ManageStaff {
                 }
             }
         }
+    }
+
+    public void filterMembersByRegistrationDate() {
+        int option;
+        do {
+            System.out.println("\n================================================");
+            System.out.println("\tFilter Members by Registration Date");
+            System.out.println("================================================");
+            System.out.println("1. View All Members with Registration Date");
+            System.out.println("2. Filter by Specific Date");
+            System.out.println("3. Filter Today's Registrations");
+            System.out.println("4. Back");
+
+            option = validation(1, 4);
+
+            switch (option) {
+                case 1:
+                    displayAllMembersWithDate();
+                    break;
+                case 2:
+                    filterBySpecificDate();
+                    break;
+                case 3:
+                    filterTodayRegistrations();
+                    break;
+                case 4:
+                    break;
+            }
+        } while (option != 4);
+    }
+
+    private void displayAllMembersWithDate() {
+        System.out.println("\n\t\t All Members with Registration Date");
+        printHeaderWithDate();
+
+        for (Member m : member) {
+            printMemberWithDate(m);
+        }
+
+        System.out.print("\nPress ENTER to continue...");
+        scanner.nextLine();
+    }
+
+    private void filterBySpecificDate() {
+        System.out.print("Enter date to filter (dd/MM/yyyy): ");
+        String dateStr = scanner.nextLine().trim();
+
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate targetDate = LocalDate.parse(dateStr, formatter);
+
+            System.out.println("\nMembers registered on " + dateStr + ":");
+            printHeaderWithDate();
+
+            boolean found = false;
+            for (Member m : member) {
+                if (m.getRegistrationDateTime().toLocalDate().equals(targetDate)) {
+                    printMemberWithDate(m);
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                System.out.println("No members registered on " + dateStr);
+            }
+
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date format! Please use dd/MM/yyyy");
+        }
+
+        System.out.print("\nPress ENTER to continue...");
+        scanner.nextLine();
+    }
+
+    private void filterTodayRegistrations() {
+        LocalDate today = LocalDate.now();
+
+        System.out.println("\nMembers registered today:");
+        printHeaderWithDate();
+
+        boolean found = false;
+        for (Member m : member) {
+            if (m.getRegistrationDateTime().toLocalDate().equals(today)) {
+                printMemberWithDate(m);
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No members registered today");
+        }
+
+        System.out.print("\nPress ENTER to continue...");
+        scanner.nextLine();
+    }
+
+    private void printHeaderWithDate() {
+        System.out.println("==============================================================================================================================");
+        System.out.printf("%-7s | %-20s | %-14s | %-15s | %-25s | %-20s \n",
+                "ID", "Name", "IC", "Phone", "Email", "Registration Date");
+        System.out.println("==============================================================================================================================");
+    }
+
+    private void printMemberWithDate(Member m) {
+        System.out.printf("%-7s | %-20s | %-14s | %-15s | %-25s | %-20s \n",
+                m.getMemberId(),
+                m.getName().length() > 20 ? m.getName().substring(0, 17) + "..." : m.getName(),
+                m.getIc(),
+                m.getPhoneNo(),
+                m.getEmail().length() > 25 ? m.getEmail().substring(0, 22) + "..." : m.getEmail(),
+                m.getFormattedRegistrationDateTime());
     }
 
     public void searchMember() {
