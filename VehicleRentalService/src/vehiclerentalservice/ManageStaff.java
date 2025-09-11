@@ -352,7 +352,7 @@ public class ManageStaff {
             System.out.println("1. All Member Details");
             System.out.println("2. Search Member");
             System.out.println("3. Modify Member Details");
-            System.out.println("4. History Of Rentr");
+            System.out.println("4. History Of Renter");
             System.out.println("5. Delete Member");
             System.out.println("6. Back");
 
@@ -382,16 +382,84 @@ public class ManageStaff {
     }
 
     public void displayAllMember() {
-        System.out.println("\t\t\t\t\t\tAll Member Details");
-        System.out.println("===================================================================================================================");
-        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", "ID", "Name", "IC", "Phone Number", "Email");
-        System.out.println("===================================================================================================================");
-        for (Member m : member) {
-            System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail());
-        }
+        int option;
 
-        System.out.print("\nPress ENTER to return to menu.....");
-        scanner.nextLine();
+        do {
+            System.out.println("\n======================================");
+            System.out.println("\tDisplay All Member Menu");
+            System.out.println("======================================");
+            System.out.println("1. Sort By Name");
+            System.out.println("2. Sort By Member ID");
+            System.out.println("3. All Member Details");
+            System.out.println("4. Back");
+
+            option = validation(1, 4);
+
+            switch (option) {
+                case 1: // Sort by Name
+                    sortByName(member);
+                    System.out.println("\n\t\t\t\tAll Members Sorted By Name");
+                    printHeader();
+                    for (Member m : member) {
+                        printMember(m);
+                    }
+                    System.out.print("\nPress ENTER to return to menu.....");
+                    scanner.nextLine();
+                    break;
+
+                case 2: // Sort by ID
+                    sortByID(member);
+                    System.out.println("\n\t\t\tAll Members Sorted By Member ID");
+                    printHeader();
+                    for (Member m : member) {
+                        printMember(m);
+                    }
+                    System.out.print("\nPress ENTER to return to menu.....");
+                    scanner.nextLine();
+                    break;
+                case 3:
+                    System.out.println("\t\t\t\t\t\tAll Member Details");
+                    System.out.println("===================================================================================================================");
+                    System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", "ID", "Name", "IC", "Phone Number", "Email");
+                    System.out.println("===================================================================================================================");
+                    for (Member m : member) {
+                        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail());
+                    }
+
+                    System.out.print("\nPress ENTER to return to menu.....");
+                    scanner.nextLine();
+                    break;
+                case 4:
+                    break;
+            }
+        } while (option != 4);
+
+    }
+
+    // Sort by ID
+    public static void sortByID(ArrayList<Member> list) {
+        for (int i = 0; i < list.size() - 1; i++) {
+            for (int j = 0; j < list.size() - i - 1; j++) {
+                if (list.get(j).getMemberId().compareToIgnoreCase(list.get(j + 1).getMemberId()) > 0) {
+                    Member temp = list.get(j);
+                    list.set(j, list.get(j + 1));
+                    list.set(j + 1, temp);
+                }
+            }
+        }
+    }
+
+    //sort by name
+    public static void sortByName(ArrayList<Member> list) {
+        for (int i = 0; i < list.size() - 1; i++) {
+            for (int j = 0; j < list.size() - i - 1; j++) {
+                if (list.get(j).getName().compareToIgnoreCase(list.get(j + 1).getName()) > 0) {
+                    Member temp = list.get(j);
+                    list.set(j, list.get(j + 1));
+                    list.set(j + 1, temp);
+                }
+            }
+        }
     }
 
     public void searchMember() {

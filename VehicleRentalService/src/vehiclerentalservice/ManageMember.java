@@ -328,7 +328,7 @@ public class ManageMember {
         do {
             System.out.println("\nWelcome " + member.get(loginId).getName());
             System.out.println("===========================");
-            System.out.println("1. Rent RV");
+            System.out.println("1. Rent RV Now");
             System.out.println("2. Rental History");
             System.out.println("3. Bank");
             System.out.println("4. Member Details");
