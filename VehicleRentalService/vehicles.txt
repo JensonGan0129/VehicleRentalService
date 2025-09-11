@@ -1,4 +1,4 @@
-C0001|Toyota|HiAce Camper|180.0|Standard|true|true
+C0001|Toyota|HiAce Camper|180.0|Standard|true|false
 C0002|Volkswagen|California|220.5|Standard|false|true
 C0003|Mercedes|Marco Polo|350.0|Luxury|true|true
 C0004|Ford|Transit Custom Nugget|200.0|Standard|true|false

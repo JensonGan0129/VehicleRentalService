@@ -14,7 +14,7 @@ public class VehicleManager {
         System.out.println("\n--- Available Vehicles ---");
         for (Vehicle v : vehicles) {
             if (v.isAvailable()) {
-                v.displayInfo(); // 多态调用
+                v.displayInfo(); 
             }
         }
     }
