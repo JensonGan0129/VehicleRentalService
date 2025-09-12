@@ -1,21 +1,22 @@
-C0001|Toyota|HiAce Camper|180.0|Standard|true|false
-C0002|Volkswagen|California|220.5|Standard|false|true
-C0003|Mercedes|Marco Polo|350.0|Luxury|true|true
-C0004|Ford|Transit Custom Nugget|200.0|Standard|true|false
-C0005|Volvo|XC90 Camper Edition|420.0|Luxury|false|true
-C0006|Nissan|NV300 Camper|160.8|Standard|false|true
-C0007|BMW|X5 Adventure Van|450.0|Luxury|true|true
-C0008|Hyundai|Starex Camper|190.0|Standard|true|true
-C0009|Audi|Q7 Expedition|480.0|Luxury|false|false
-C0010|Kia|Carnival Camper|175.3|Standard|false|true
-C0011|Lexus|LX Camper|520.0|Luxury|true|true
-C0012|Mazda|Bongo Friendee|168.5|Standard|true|false
-C0013|Land Rover|Discovery Camper|490.0|Luxury|false|true
-C0014|Honda|Stepwgn PopTop|195.0|Standard|false|false
-C0015|Jaguar|F-Pace Camper|510.0|Luxury|true|true
-C0016|Subaru|Outback Camper|185.0|Standard|true|true
-C0017|Tesla|CyberVan|550.0|Luxury|true|true
-C0018|Mitsubishi|Delica Camper|172.6|Standard|false|true
-C0019|Cadillac|Escalade Camper|580.0|Luxury|false|false
-C0020|Chevrolet|Astro Camper|165.0|Standard|true|true
-V0001|BM|Tesla|700.0|Luxury|true|true
+V0001|BM|Tesla|700.0|Luxury|true|trueExclusive high-end electric camper
+C0007|BMW|X5 Adventure Van|450.0|Luxury|true|trueLuxury camper with advanced features
+C0020|Chevrolet|Astro Camper|165.0|Standard|true|trueClassic American camper van
+C0008|Hyundai|Starex Camper|190.0|Standard|true|trueComfortable camper, good for small groups
+C0015|Jaguar|F-Pace Camper|510.0|Luxury|true|trueLuxury SUV converted into a camper
+C0010|Kia|Carnival Camper|175.3|Standard|false|trueFamily-friendly camper with good space
+C0013|Land Rover|Discovery Camper|490.0|Luxury|false|trueRugged luxury camper for outdoor trips
+C0011|Lexus|LX Camper|520.0|Luxury|true|truePremium luxury camper with off-road capability
+C0003|Mercedes|Marco Polo|350.0|Luxury|true|trueLuxury camper with premium interior
+C0018|Mitsubishi|Delica Camper|172.6|Standard|false|truePopular Japanese camper van
+C0006|Nissan|NV300 Camper|160.8|Standard|false|trueAffordable camper, good for beginners
+C0016|Subaru|Outback Camper|185.0|Standard|true|trueAll-terrain camper, good for off-road
+C0017|Tesla|CyberVan|550.0|Luxury|true|trueFuturistic electric camper van
+C0001|Toyota|HiAce Camper|180.0|Standard|true|trueSpacious camper ideal for family trips
+C0002|Volkswagen|California|220.5|Standard|false|trueClassic camper van popular in Europe
+C0005|Volvo|XC90 Camper Edition|420.0|Luxury|false|trueStylish SUV-based camper for long journeys
+C0009|Audi|Q7 Expedition|480.0|Luxury|false|falseHigh-end luxury camper for adventurers
+C0019|Cadillac|Escalade Camper|580.0|Luxury|false|falseLuxury SUV camper with huge interior
+C0004|Ford|Transit Custom Nugget|200.0|Standard|true|falseReliable camper with practical layout
+C0014|Honda|Stepwgn PopTop|195.0|Standard|false|falsePractical camper with pop-top roof
+C0012|Mazda|Bongo Friendee|168.5|Standard|true|falseCompact camper popular in Japan
+V0002|wdads|w2easdad|190.0|Standard|true|trueNothing
