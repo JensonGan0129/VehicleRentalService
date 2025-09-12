@@ -176,11 +176,11 @@ class TextFile {
                 if (v instanceof StandardCamperVan) {
                     StandardCamperVan sc = (StandardCamperVan) v;
                     writer.write(sc.getVehicleID() + "|" + sc.getBrand() + "|" + sc.getModel() + "|"
-                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + sc.getDescription()+"\n");
+                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + "|" + sc.getDescription()+"\n");
                 } else if (v instanceof LuxuryCamperVan) {
                     LuxuryCamperVan lc = (LuxuryCamperVan) v;
                     writer.write(lc.getVehicleID() + "|" + lc.getBrand() + "|" + lc.getModel() + "|"
-                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() +lc.getDescription()+ "\n");
+                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() + "|" +lc.getDescription()+ "\n");
                 }
             }
             writer.close();
