@@ -32,8 +32,8 @@ public class DriverProgram {
         System.out.println("=".repeat(90));
 
         // create different type of car
-        Vehicle standard = new StandardCamperVan("V0001", "Toyota", "Hiace", 150.0, true, true);
-        Vehicle luxury = new LuxuryCamperVan("V0002", "Mercedes", "Sprinter", 300.0, true, true);
+        Vehicle standard = new StandardCamperVan("V0001", "Toyota", "Hiace", 150.0, true, true,"");
+        Vehicle luxury = new LuxuryCamperVan("V0002", "Mercedes", "Sprinter", 300.0, true, true,"");
 
         System.out.println("Created vehicles:");
 
