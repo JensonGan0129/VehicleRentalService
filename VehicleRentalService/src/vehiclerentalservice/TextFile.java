@@ -130,7 +130,7 @@ class TextFile {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
                 String[] data = line.split("\\|");
-                if (data.length >= 7) {
+                if (data.length >= 8) {
                     String id = data[0];
                     String brand = data[1];
                     String model = data[2];
@@ -138,11 +138,12 @@ class TextFile {
                     String type = data[4];
                     boolean feature = Boolean.parseBoolean(data[5]);
                     boolean available = Boolean.parseBoolean(data[6]);
-
+                    String description = data[7];
+                    
                     if (type.equalsIgnoreCase("Standard")) {
-                        vehicles.add(new StandardCamperVan(id, brand, model, price, feature, available));
+                        vehicles.add(new StandardCamperVan(id, brand, model, price, feature, available, description));
                     } else if (type.equalsIgnoreCase("Luxury")) {
-                        vehicles.add(new LuxuryCamperVan(id, brand, model, price, feature, available));
+                        vehicles.add(new LuxuryCamperVan(id, brand, model, price, feature, available, description));
                     }
                 }
             }
@@ -160,11 +161,11 @@ class TextFile {
                 if (v instanceof StandardCamperVan) {
                     StandardCamperVan sc = (StandardCamperVan) v;
                     writer.write(sc.getVehicleID() + "|" + sc.getBrand() + "|" + sc.getModel() + "|"
-                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + "\n");
+                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + sc.getDescription()+"\n");
                 } else if (v instanceof LuxuryCamperVan) {
                     LuxuryCamperVan lc = (LuxuryCamperVan) v;
                     writer.write(lc.getVehicleID() + "|" + lc.getBrand() + "|" + lc.getModel() + "|"
-                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() + "\n");
+                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() +lc.getDescription()+ "\n");
                 }
             }
             writer.close();

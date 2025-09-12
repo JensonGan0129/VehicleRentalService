@@ -332,9 +332,9 @@ public class ManageRental {
 
     // Helper method to display available vehicles
     private void displayAvailableVehicles() {
-        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s%n",
-                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status");
-        System.out.println("-".repeat(86));
+        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s | %-20s\n",
+                        "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status","Description");
+        System.out.println("-".repeat(120));
 
         for (Vehicle v : vehicles) {
             if (v.isAvailable()) {
