@@ -11,7 +11,7 @@ C0018|Mitsubishi|Delica Camper|172.6|Standard|false|true|Popular Japanese camper
 C0006|Nissan|NV300 Camper|160.8|Standard|false|true|Affordable camper, good for beginners
 C0016|Subaru|Outback Camper|185.0|Standard|true|true|All-terrain camper, good for off-road
 C0017|Tesla|CyberVan|550.0|Luxury|true|true|Futuristic electric camper van
-C0001|Toyota|HiAce Camper|180.0|Standard|true|true|Spacious camper ideal for family trips
+C0001|Toyota|HiAce Camper|180.0|Standard|false|true|Spacious camper ideal for family trips
 C0002|Volkswagen|California|220.5|Standard|false|true|Classic camper van popular in Europe
 C0005|Volvo|XC90 Camper Edition|420.0|Luxury|false|true|Stylish SUV-based camper for long journeys
 C0009|Audi|Q7 Expedition|480.0|Luxury|false|false|High-end luxury camper for adventurers
