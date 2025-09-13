@@ -33,16 +33,14 @@ public class ManagePayment {
                 case "4":
                     viewRefundHistory();
                     break;
-                case "5":
+                case "0":  // FIXED: Changed from case "5" to case "0"
                     return;
                 default:
                     System.out.println("Invalid option. Try again.");
-                    
-                
             }
-            
+
         }
-        
+
     }
 
     // ========== VIEW ALL PAYMENTS ==========
@@ -54,9 +52,18 @@ public class ManagePayment {
         }
 
         System.out.println("\n===== ALL PAYMENTS =====");
+        System.out.printf("%-8s | %-10s | %-8s | %-12s | %-20s | %-20s%n",
+                "PaymentID", "MemberID", "Type", "Amount", "Method", "DateTime");
+        System.out.println("=" + "=".repeat(90));
+
         for (Payment p : payments) {
-            System.out.println(p);
+            System.out.printf("%-8s | %-10s | %-8s | RM%-10.2f | %-20s | %-20s%n",
+                    p.getPaymentId(), p.getMemberId(), p.getType(),
+                    p.getAmount(), p.getMethod(), p.getDateTime());
+
         }
+        System.out.println("Press <ENTER> to back...");
+        sc.nextLine();
     }
 
     // ========== MONTHLY TOP-UP REPORT ==========
@@ -150,9 +157,15 @@ public class ManagePayment {
         }
 
         System.out.println("\n===== REFUND HISTORY =====");
+        System.out.printf("%-8s | %-10s | %-8s | %-12s | %-20s | %-20s%n",
+                "PaymentID", "MemberID", "Type", "Amount", "Method", "DateTime");
+        System.out.println("=" + "=".repeat(90));
+
         for (Payment p : payments) {
             if (p.getType().equalsIgnoreCase("Refund")) {
-                System.out.println(p);
+                System.out.printf("%-8s | %-10s | %-8s | RM%-10.2f | %-20s | %-20s%n",
+                        p.getPaymentId(), p.getMemberId(), p.getType(),
+                        p.getAmount(), p.getMethod(), p.getDateTime());
             }
         }
     }
@@ -169,12 +182,8 @@ public class ManagePayment {
                 }
             } catch (Exception e) {
                 // ignore invalid IDs
-               
             }
         }
         return String.format("P%04d", maxId + 1);
-
     }
-
 }
-

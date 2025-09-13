@@ -10,6 +10,7 @@ import java.util.*;
 public class Report {
 
     private static Scanner sc = new Scanner(System.in);
+    private static int rentalCounter = 1001; // Starting rental ID
 
     public static void generateReport(Member currentMember, Vehicle selectedVehicle, int days, double ratePerDay,
                                       LocalDate startDate, LocalDate endDate) {
@@ -45,13 +46,13 @@ public class Report {
                 if (confirm == 1) {
                     balance -= totalAmount;
 
-                    // Save rental record
+                    // Save rental record with ACTIVE status (FIXED)
                     saveRental(currentMember, selectedVehicle, startDate, endDate, days, ratePerDay, totalAmount);
 
                     // Save rental payment into payment.txt
                     savePayment(currentMember.getMemberId(), "Rental", totalAmount, "Deduct Balance");
 
-                    // Update vehicle availability
+                    // Update vehicle availability to false (rented)
                     updateVehicleAvailability(selectedVehicle.getVehicleID(), false);
 
                     // Update member balance in file
@@ -62,14 +63,12 @@ public class Report {
 
                     paid = true;
 
-                    System.out.print("\nPress <Enter> to return to Home...");
+                    System.out.print("\nPress <Enter> to return back...");
                     sc.nextLine();
-                    VehicleRentalService.main(null);
 
                 } else {
                     System.out.println("Payment cancelled. Returning home...");
-                    VehicleRentalService.main(null);
-                    return;
+                    return; // Changed from VehicleRentalService.main(null);
                 }
             }
         }
@@ -92,26 +91,30 @@ public class Report {
         System.out.printf("Paid Amount  : RM %.2f%n", total);
         System.out.printf("Remaining Bal: RM %.2f%n", remainingBalance);
         System.out.printf("Date/Time    : %s%n", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
-        System.out.println("===========================================\n");
+        System.out.println("===========================================");
     }
 
-    // RENTAL SAVE
+    // RENTAL SAVE - FIXED: Generate proper rental ID and save as ACTIVE
     private static void saveRental(Member member, Vehicle vehicle, LocalDate start, LocalDate end,
-                                   int days, double rate, double total) {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("rentals.txt", true))) {
-            String rentalId = "R" + (1000 + new Random().nextInt(9000));
-            String line = rentalId + "|" + member.getMemberId() + "|" + member.getName() + "|" +
-                    vehicle.getVehicleID() + "|" + vehicle.getBrand() + "|" + vehicle.getModel() + "|" +
-                    start.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + "|" +
-                    end.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + "|" +
-                    days + "|" + rate + "|" + total + "|COMPLETED|" +
-                    LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-            bw.write(line);
-            bw.newLine();
-        } catch (IOException e) {
-            System.out.println("Error saving rental: " + e.getMessage());
-        }
+                               int days, double rate, double total) {
+    try (BufferedWriter bw = new BufferedWriter(new FileWriter("rentals.txt", true))) {
+       
+        String rentalId = "R" + String.format("%04d", 1001 + new Random().nextInt(9000));
+        
+      
+        String line = rentalId + "|" + member.getMemberId() + "|" + member.getName() + "|" +
+                vehicle.getVehicleID() + "|" + vehicle.getBrand() + "|" + vehicle.getModel() + "|" +
+                start.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + "|" +
+                end.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + "|" +
+                days + "|" + rate + "|" + total + "|ACTIVE|null";  
+        
+        bw.write(line);
+        bw.newLine();
+        System.out.println("DEBUG: Rental saved as ACTIVE"); 
+    } catch (IOException e) {
+        System.out.println("Error saving rental: " + e.getMessage());
     }
+}
 
     // VEHICLE UPDATE
     private static void updateVehicleAvailability(String vehicleID, boolean available) {
@@ -122,7 +125,7 @@ public class Report {
             while ((line = br.readLine()) != null) {
                 String[] f = line.split("\\|");
                 if (f[0].equals(vehicleID)) {
-                    f[5] = String.valueOf(available); // availability field
+                    f[6] = String.valueOf(available); // availability field is at index 6
                     line = String.join("|", f);
                 }
                 lines.add(line);
@@ -142,31 +145,34 @@ public class Report {
     }
 
     // MEMBER BALANCE
-public static double getMemberBalance(String memberId) {   
-    File file = new File("member.txt");
-    double balance = 0.0;
+    public static double getMemberBalance(String memberId) {   
+        File file = new File("member.txt");
+        double balance = 0.0;
 
-    try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-        String line;
-        while ((line = br.readLine()) != null) {
-            String[] fields = line.split("\\|");
-            if (fields[0].equalsIgnoreCase(memberId)) {
-                String lastField = fields[fields.length - 1];
-                try {
-                    balance = Double.parseDouble(lastField); // last field is balance
-                } catch (NumberFormatException e) {
-                    balance = 0.0; // last field was not a number, so treat as 0
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] fields = line.split("\\|");
+                if (fields[0].equalsIgnoreCase(memberId)) {
+                    // Check if there's a balance field (index 9 or last field)
+                    if (fields.length >= 10) {
+                        try {
+                            balance = Double.parseDouble(fields[9].trim());
+                        } catch (NumberFormatException e) {
+                            balance = 0.0;
+                        }
+                    }
+                    break;
                 }
             }
+        } catch (IOException e) {
+            System.out.println("Error reading member.txt: " + e.getMessage());
         }
-    } catch (IOException e) {
-        System.out.println("Error reading member.txt: " + e.getMessage());
+
+        return balance;
     }
 
-    return balance;
-}
-
-    public static void updateMemberBalance(String memberId, double newBalance) {   // <-- changed to public
+    public static void updateMemberBalance(String memberId, double newBalance) {   
         File file = new File("member.txt");
         List<String> lines = new ArrayList<>();
 
@@ -175,14 +181,20 @@ public static double getMemberBalance(String memberId) {
             while ((line = br.readLine()) != null) {
                 String[] fields = line.split("\\|");
                 if (fields[0].equalsIgnoreCase(memberId)) {
-                    String lastField = fields[fields.length - 1];
-                    try {
-                        Double.parseDouble(lastField); // if last is number, replace
-                        fields[fields.length - 1] = String.valueOf(newBalance);
-                        line = String.join("|", fields);
-                    } catch (NumberFormatException e) {
-                        line = line + "|" + newBalance; // append new balance
+                    // Ensure we have at least 10 fields for balance
+                    if (fields.length >= 10) {
+                        fields[9] = String.valueOf(newBalance);
+                    } else {
+                        // Append balance if not exists
+                        String[] newFields = new String[10];
+                        System.arraycopy(fields, 0, newFields, 0, fields.length);
+                        for (int i = fields.length; i < 9; i++) {
+                            newFields[i] = "";
+                        }
+                        newFields[9] = String.valueOf(newBalance);
+                        fields = newFields;
                     }
+                    line = String.join("|", fields);
                 }
                 lines.add(line);
             }
@@ -277,36 +289,35 @@ public static double getMemberBalance(String memberId) {
                     continue;
                 }
                 int inputYear = Integer.parseInt(expiry.substring(3));
-                    int fullInputYear = 2000 + inputYear;
+                int fullInputYear = 2000 + inputYear;
 
-                    int currentYear = Year.now().getValue();
+                int currentYear = Year.now().getValue();
 
-                    // Compare years only
-                    if (fullInputYear < currentYear) {
-                        System.out.println("Expiry year cannot be earlier than the current year.");
-                        continue;
-                    }
-                    System.out.print("Enter CVV (3 digits): ");
-                    String cvv = sc.nextLine().trim();
-                    if (!cvv.matches("\\d{3}")) {
-                        System.out.println("Invalid CVV.");
-                        continue;
-                    }
-                    break;
-                } else if (method == 2) {
-                    methodName = "E-Wallet";
-                    System.out.print("Enter Phone Number (10-12 digits): ");
-                    String phone = sc.nextLine().trim();
-                    if (!phone.matches("\\d{10,12}")) {
-                        System.out.println("Invalid phone number.");
-                        continue;
-                    }
-                    break;
-                } else {
-                    System.out.println("Invalid option. Please choose 1 or 2.");
+                if (fullInputYear < currentYear) {
+                    System.out.println("Expiry year cannot be earlier than the current year.");
                     continue;
                 }
+                System.out.print("Enter CVV (3 digits): ");
+                String cvv = sc.nextLine().trim();
+                if (!cvv.matches("\\d{3}")) {
+                    System.out.println("Invalid CVV.");
+                    continue;
+                }
+                break;
+            } else if (method == 2) {
+                methodName = "E-Wallet";
+                System.out.print("Enter Phone Number (10-12 digits): ");
+                String phone = sc.nextLine().trim();
+                if (!phone.matches("\\d{10,12}")) {
+                    System.out.println("Invalid phone number.");
+                    continue;
+                }
+                break;
+            } else {
+                System.out.println("Invalid option. Please choose 1 or 2.");
+                continue;
             }
+        }
         
         double newBalance = currentBalance + amount;
         updateMemberBalance(memberId, newBalance);

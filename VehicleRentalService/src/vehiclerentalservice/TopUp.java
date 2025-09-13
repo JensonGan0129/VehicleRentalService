@@ -126,10 +126,9 @@ public class TopUp {
                 }
             }
 
-            // Step 3: Read and update member.txt
+            // Step 3: Read and update member.txt - FIXED INDEX ISSUE
             File inputFile = new File("member.txt");
-            System.out.println("Updating file: " + inputFile.getAbsolutePath());
-
+            
             if (!inputFile.exists()) {
                 System.out.println("Error: member.txt not found!");
                 return;
@@ -149,9 +148,10 @@ public class TopUp {
                     found = true;
 
                     double balance = 0;
-                    if (fields.length >= 10 && !fields[9].isEmpty()) {
+                    // FIXED: Check for balance at index 9 (10th field)
+                    if (fields.length >= 10) {
                         try {
-                            balance = Double.parseDouble(fields[8].trim());
+                            balance = Double.parseDouble(fields[9].trim());
                         } catch (NumberFormatException e) {
                             balance = 0;
                         }
@@ -159,10 +159,19 @@ public class TopUp {
 
                     newBalance = balance + amount;
 
-                    // update line with new balance
-                    line = fields[0].trim() + "|" + fields[1].trim() + "|" + fields[2].trim() + "|" +
-                           fields[3].trim() + "|" + fields[4].trim() + "|" + fields[5].trim() + "|" +
-                           fields[6].trim() + "|" + fields[7].trim() + "|" + fields[8].trim() + "|" + newBalance;
+                    // FIXED: Ensure we have proper field structure
+                    String[] newFields = new String[10];
+                    System.arraycopy(fields, 0, newFields, 0, Math.min(fields.length, 9));
+                    
+                    // Fill missing fields with empty strings if needed
+                    for (int i = fields.length; i < 9; i++) {
+                        newFields[i] = "";
+                    }
+                    
+                    // Set balance at index 9
+                    newFields[9] = String.valueOf(newBalance);
+                    
+                    line = String.join("|", newFields);
                 }
 
                 lines.add(line);
