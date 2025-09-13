@@ -306,6 +306,7 @@ public class ManageStaff {
             System.out.println("2. Vehicle");
             System.out.println("3. Rental Management");
             System.out.println("4. Staff Details");
+            System.out.println("5. Payment Details");
             System.out.println("5. Logout");
 
             option = validation(1, 5);
@@ -331,7 +332,12 @@ public class ManageStaff {
                         return; // directly back to menu
                     }
                     break;
+                    
                 case 5:
+                    ManagePayment.paymentMenu();
+                    break;
+                
+                case 6:
                     System.out.println("Logout successful!");
 
             }

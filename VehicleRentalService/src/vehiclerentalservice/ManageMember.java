@@ -330,7 +330,7 @@ public class ManageMember {
             System.out.println("===========================");
             System.out.println("1. Rent RV Now");
             System.out.println("2. Rental History");
-            System.out.println("3. Bank");
+            System.out.println("3. Top Up");
             System.out.println("4. Member Details");
             System.out.println("5. Logout");
 
@@ -349,8 +349,7 @@ public class ManageMember {
                     break;
 
                 case 3:
-                    // Bank functionality - you can implement later
-                    System.out.println("Bank functionality - Coming Soon!");
+                    TopUp.startTopUp(member.get(loginId).getMemberId()); 
                     back();
                     break;
 
