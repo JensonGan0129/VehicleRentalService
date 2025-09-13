@@ -104,30 +104,12 @@ public class ManageRental {
         int confirm = validation(0, 1);
 
         if (confirm == 1) {
-            // Create new rental
-            String rentalID = "R" + String.format("%04d", rentalCounter++);
-            Rental newRental = new Rental(
-                    rentalID,
-                    currentMember.getMemberId(),
-                    currentMember.getName(),
-                    selectedVehicle.getVehicleID(),
-                    selectedVehicle.getBrand(),
-                    selectedVehicle.getModel(),
+            Report.generateReport(currentMember,
+                    selectedVehicle,
+                    days,
+                    selectedVehicle.getPricePerDay(),
                     startDate,
-                    endDate,
-                    selectedVehicle.getPricePerDay()
-            );
-            // Add to rental list
-            rentals.add(newRental);
-
-            // Update vehicle availability
-            selectedVehicle.setAvailable(false);
-
-            // Save to files
-            saveRentals();
-            TextFile.writeVehicles(vehicles);
-
-            System.out.println("Rental successful! Your rental ID is: " + rentalID);
+                    endDate);
         } else {
             System.out.println("Rental cancelled.");
         }
@@ -136,6 +118,8 @@ public class ManageRental {
     // Method to return a rented vehicle
     public void returnVehicle(String memberID) {
         System.out.println("\n=== Return a Vehicle ===");
+
+        loadRentals();
 
         // Display active rentals for this member
         ArrayList<Rental> activeRentals = getActiveRentalsByMember(memberID);
@@ -266,25 +250,31 @@ public class ManageRental {
         int totalRentals = memberRentals.size();
         int activeRentals = 0;
         int completedRentals = 0;
-        double totalSpent = 0;
+        double activeAmount = 0;
+        double completedAmount = 0;
 
         for (Rental rental : memberRentals) {
             switch (rental.getStatus()) {
                 case "ACTIVE":
                     activeRentals++;
+                    activeAmount += rental.getTotalAmount();
                     break;
                 case "COMPLETED":
                     completedRentals++;
-                    totalSpent += rental.getTotalAmount();
+                    completedAmount += rental.getTotalAmount();
                     break;
             }
         }
+
+        double totalSpent = activeAmount + completedAmount;
 
         System.out.println("\n=== Rental Statistics ===");
         System.out.println("Total Rentals: " + totalRentals);
         System.out.println("Active Rentals: " + activeRentals);
         System.out.println("Completed Rentals: " + completedRentals);
-        System.out.println("Total Amount Spent: RM" + String.format("%.2f", totalSpent));
+        System.out.println("Active Rental Amount: RM" + String.format("%.2f", activeAmount));
+        System.out.println("Completed Rental Amount: RM" + String.format("%.2f", completedAmount));
+        System.out.println("Total Amount: RM" + String.format("%.2f", totalSpent));
     }
 
     // Helper method to get rental start date
@@ -342,9 +332,9 @@ public class ManageRental {
 
     // Helper method to display available vehicles
     private void displayAvailableVehicles() {
-        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s%n",
-                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status");
-        System.out.println("-".repeat(86));
+        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s | %-20s\n",
+                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status", "Description");
+        System.out.println("-".repeat(120));
 
         for (Vehicle v : vehicles) {
             if (v.isAvailable()) {

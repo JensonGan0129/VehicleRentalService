@@ -7,17 +7,23 @@ public abstract class Vehicle {
     private String model;
     private double pricePerDay;
     private boolean available;
+    private String description;
 
-    public Vehicle(String vehicleID, String brand, String model, double price) {
-        this(vehicleID, brand, model, price, true);
+    public Vehicle(String vehicleID, String brand, String model, double price, String description) {
+        this(vehicleID, brand, model, price, true, description);
     }
 
-    public Vehicle(String vehicleID, String brand, String model, double price, boolean available) {
+    public Vehicle(String vehicleID, String brand, String model, double price) {
+        this(vehicleID, brand, model, price, true, "");
+    }
+
+    public Vehicle(String vehicleID, String brand, String model, double price, boolean available, String description) {
         this.vehicleID = vehicleID;
         this.brand = brand;
         this.model = model;
         this.pricePerDay = price;
         this.available = available;
+        this.description = description;
     }
 
     // --- Getter / Setter ---
@@ -65,9 +71,17 @@ public abstract class Vehicle {
         this.available = available;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     private String formatString(String str, int maxLength) {
         if (str.length() > maxLength) {
-            return str.substring(0, maxLength - 3) + "..."; 
+            return str.substring(0, maxLength - 3) + "...";
         }
         return str;
     }
@@ -88,13 +102,13 @@ public abstract class Vehicle {
             feature = "-";
         }
 
-        System.out.printf("%-6s | %-10s | %-12s | RM%-9.2f | %-8s | %-12s | %-10s%n",
+        System.out.printf("%-6s | %-10s | %-12s | RM%-9.2f | %-8s | %-12s | %-10s | %s\n",
                 getVehicleID(),
                 formatString(getBrand(), 10),
                 formatString(getModel(), 12),
                 getPricePerDay(),
                 type, feature,
-                (isAvailable() ? "Available" : "Not Avail"));
+                (isAvailable() ? "Available" : "Not Avail"), (description == null || description.isEmpty() ? "-" : description));
     }
 
 }

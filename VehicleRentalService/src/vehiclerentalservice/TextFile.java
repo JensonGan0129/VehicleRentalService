@@ -110,6 +110,65 @@ class TextFile {
             e.printStackTrace();
         }
     }
+    
+    public static ArrayList<Payment> loadPayment() {
+        ArrayList<Payment> payments = new ArrayList<>();
+        try {
+            File prod = new File("payment.txt");
+            Scanner reader = new Scanner(prod);
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                String[] data = line.split("\\|");
+
+                if (data.length >= 6) {
+                    String paymentId = data[0];
+                    String memberId = data[1];
+                    String type = data[2];
+                    double amount = Double.parseDouble(data[3]);
+                    String method = data[4];
+                    String datetime = data[5];
+
+                    Payment paymentTemp = new Payment(paymentId, memberId, type, amount, method, datetime);
+                    payments.add(paymentTemp);
+                }
+            }
+            reader.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred while loading payments.");
+            e.printStackTrace();
+        }
+        return payments;
+    }
+
+    public static void writePayment(ArrayList<Payment> payments) {
+        try {
+            FileWriter myWriter = new FileWriter("payment.txt");
+            for (Payment p : payments) {
+                myWriter.write(
+                    p.getPaymentId() + "|"
+                    + p.getMemberId() + "|"
+                    + p.getType() + "|"
+                    + p.getAmount() + "|"
+                    + p.getMethod() + "|"
+                    + p.getDateTime() + "\n"
+                );
+            }
+            myWriter.close();
+        } catch (IOException e) {
+            System.out.println("Problem writing payment file.");
+            e.printStackTrace();
+        }
+    }
+    
+    public static void appendPayment(Payment payment) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("payment.txt", true))) {
+            writer.write(payment.toString());
+            writer.newLine();
+        } catch (IOException e) {
+            System.out.println("Error appending payment.");
+            e.printStackTrace();
+        }
+    }
 
     //write staff inside text file
     public static void writeStaff(ArrayList<Staff> staff) {
@@ -145,7 +204,7 @@ class TextFile {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
                 String[] data = line.split("\\|");
-                if (data.length >= 7) {
+                if (data.length >= 8) {
                     String id = data[0];
                     String brand = data[1];
                     String model = data[2];
@@ -153,11 +212,12 @@ class TextFile {
                     String type = data[4];
                     boolean feature = Boolean.parseBoolean(data[5]);
                     boolean available = Boolean.parseBoolean(data[6]);
-
+                    String description = data[7];
+                    
                     if (type.equalsIgnoreCase("Standard")) {
-                        vehicles.add(new StandardCamperVan(id, brand, model, price, feature, available));
+                        vehicles.add(new StandardCamperVan(id, brand, model, price, feature, available, description));
                     } else if (type.equalsIgnoreCase("Luxury")) {
-                        vehicles.add(new LuxuryCamperVan(id, brand, model, price, feature, available));
+                        vehicles.add(new LuxuryCamperVan(id, brand, model, price, feature, available, description));
                     }
                 }
             }
@@ -175,11 +235,11 @@ class TextFile {
                 if (v instanceof StandardCamperVan) {
                     StandardCamperVan sc = (StandardCamperVan) v;
                     writer.write(sc.getVehicleID() + "|" + sc.getBrand() + "|" + sc.getModel() + "|"
-                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + "\n");
+                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + "|" + sc.getDescription()+"\n");
                 } else if (v instanceof LuxuryCamperVan) {
                     LuxuryCamperVan lc = (LuxuryCamperVan) v;
                     writer.write(lc.getVehicleID() + "|" + lc.getBrand() + "|" + lc.getModel() + "|"
-                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() + "\n");
+                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() + "|" +lc.getDescription()+ "\n");
                 }
             }
             writer.close();

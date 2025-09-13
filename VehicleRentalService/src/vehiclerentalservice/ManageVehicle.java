@@ -50,13 +50,13 @@ public class ManageVehicle {
             int kitchenInt = scanner.nextInt();
             scanner.nextLine();
             boolean kitchen = (kitchenInt == 1);
-            vehicles.add(new StandardCamperVan(id, brand, model, price, kitchen, true)); //Add true
+            vehicles.add(new StandardCamperVan(id, brand, model, price, kitchen, true,"")); //Add true
         } else {
             System.out.print("Has Luxury Bed? (1 = Yes / 0 = No): ");
             int bedInt = scanner.nextInt();
             scanner.nextLine();
             boolean bed = (bedInt == 1);
-            vehicles.add(new LuxuryCamperVan(id, brand, model, price, bed, true)); //Add true
+            vehicles.add(new LuxuryCamperVan(id, brand, model, price, bed, true,"")); //Add true
         }
         //  Save to file
         TextFile.writeVehicles(vehicles);
@@ -75,9 +75,9 @@ public class ManageVehicle {
             Vehicle v = findVehicleById(id);
             if (v != null) {
                 System.out.println("\nVehicle found:");
-                System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s%n",
-                        "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status");
-                System.out.println("-".repeat(86));
+                System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s | %-20s\n",
+                        "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status","Description");
+                System.out.println("-".repeat(120));
                 v.displayInfo(); // Subclass will output formatted content
             } else {
                 System.out.println("No vehicle found with ID: " + id);
@@ -87,9 +87,9 @@ public class ManageVehicle {
             String keyword = scanner.nextLine().toLowerCase();
             boolean found = false;
             System.out.println("\n=== Search Results ===");
-            System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s%n",
-                    "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status");
-            System.out.println("-".repeat(86));
+            System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s | %-20s\n",
+                    "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status","Description");
+            System.out.println("-".repeat(120));
             for (Vehicle v : vehicles) {
                 if (v.getBrand().toLowerCase().contains(keyword)
                         || v.getModel().toLowerCase().contains(keyword)) {
@@ -105,9 +105,9 @@ public class ManageVehicle {
 
     public void displayAllVehicles() {
         System.out.println("\n=== All Vehicles ===");
-        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s%n",
-                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status");
-        System.out.println("-".repeat(86));
+        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s | %-20s\n",
+                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status", "Description");
+        System.out.println("-".repeat(120));
         if (vehicles.isEmpty()) {
             System.out.println("No vehicles found.");
             return;
@@ -119,9 +119,9 @@ public class ManageVehicle {
 
     public void displayAvailableVehicles() {
         System.out.println("\n=== Available Vehicles ===");
-        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s%n",
-                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status");
-        System.out.println("-".repeat(86));
+        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s | %-20s\n",
+                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status", "Description");
+        System.out.println("-".repeat(120));
         for (Vehicle v : vehicles) {
             if (v.isAvailable()) {
                 v.displayInfo();
@@ -174,6 +174,12 @@ public class ManageVehicle {
             scanner.nextLine();
             ((LuxuryCamperVan) v).setHasLuxuryBed(bedInt);
         }
+        System.out.print("Enter new description (leave blank to keep current): ");
+        String desc = scanner.nextLine();
+        if (!desc.isEmpty()) {
+            v.setDescription(desc);
+        }
+
         TextFile.writeVehicles(vehicles);
         System.out.println("Vehicle updated successfully!");
     }
@@ -295,8 +301,8 @@ public class ManageVehicle {
     }
 
     private void displayList(ArrayList<Vehicle> vehicles) {
-        System.out.println("ID     | Brand      | Model       | Price/Day   | Type     | Feature      | Status");
-        System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("ID     | Brand      | Model        | Price/Day   | Type     | Feature      | Status     | Description");
+        System.out.println("-".repeat(120));
         for (Vehicle v : vehicles) {
             v.displayInfo();
         }
@@ -322,9 +328,9 @@ public class ManageVehicle {
         }
         // Display Available Vehicles
         System.out.println("\n--- Available Vehicles ---");
-        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s%n",
-                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status");
-        System.out.println("-".repeat(86));
+        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s | %-20s\n",
+                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status", "Description");
+        System.out.println("-".repeat(120));
         for (Vehicle v : vehicles) {
             if (v.isAvailable()) {
                 v.displayInfo();
@@ -332,9 +338,9 @@ public class ManageVehicle {
         }
         //  Display Not Available Vehicles
         System.out.println("\n--- Not Available Vehicles ---");
-        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s%n",
-                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status");
-        System.out.println("-".repeat(86));
+        System.out.printf("%-6s | %-10s | %-12s | %-11s | %-8s | %-12s | %-10s | %-20s\n",
+                "ID", "Brand", "Model", "Price/Day", "Type", "Feature", "Status", "Description");
+        System.out.println("-".repeat(120));
         for (Vehicle v : vehicles) {
             if (!v.isAvailable()) {
                 v.displayInfo();
@@ -402,7 +408,6 @@ public class ManageVehicle {
                     lastRented);
         }
 
-        // ====== 每月租赁直方图（不用 Map） ======
         System.out.println("\n================ MONTHLY RENTAL HISTOGRAM ================");
 
         if (rentals == null || rentals.isEmpty()) {
@@ -410,7 +415,7 @@ public class ManageVehicle {
             return;
         }
 
-        // 1. 找最早、最晚的 YearMonth
+        // 1. Find the earliest and latest YearMonth
         YearMonth minYM = YearMonth.from(rentals.get(0).getStartDate());
         YearMonth maxYM = minYM;
         for (Rental r : rentals) {
@@ -423,7 +428,7 @@ public class ManageVehicle {
             }
         }
 
-        // 2. 建立月份列表
+        // 2. Create the list of months
         ArrayList<YearMonth> months = new ArrayList<>();
         YearMonth cur = minYM;
         while (!cur.isAfter(maxYM)) {
@@ -431,28 +436,29 @@ public class ManageVehicle {
             cur = cur.plusMonths(1);
         }
 
-        // 3. 对应的计数列表
+        // 3. Corresponding count list
         ArrayList<Integer> counts = new ArrayList<>(Collections.nCopies(months.size(), 0));
         for (Rental r : rentals) {
             YearMonth ym = YearMonth.from(r.getStartDate());
-            int idx = months.indexOf(ym); // 找到对应位置
+            int idx = months.indexOf(ym); // Find the corresponding position
+
             if (idx != -1) {
                 counts.set(idx, counts.get(idx) + 1);
             }
         }
 
-        // 4. 打印直方图
+        // 4. Print the histogram
         int maxCount = 0;
         for (int c : counts) {
             if (c > maxCount) {
                 maxCount = c;
             }
         }
-        
+
         int colWidth = 10;
         for (int level = maxCount; level >= 1; level--) {
             StringBuilder line = new StringBuilder();
-//            line.append(String.format("%2d | ", level)); // 左边的 y 轴
+//            line.append(String.format("%2d | ", level)); // Left y-axis
             for (int c : counts) {
                 String cell = (c >= level) ? "*" : " ";
                 line.append(padCenter(cell, colWidth));
@@ -460,10 +466,10 @@ public class ManageVehicle {
             System.out.println(line);
         }
 
-        // 分隔线
+        // Separator line
         System.out.println("-".repeat(colWidth * months.size()));
 
-        // 打印月份标签
+        // Print month labels
         DateTimeFormatter monthFmt = DateTimeFormatter.ofPattern("MM/yyyy");
         StringBuilder monthLine = new StringBuilder();
         for (YearMonth ym : months) {
@@ -471,7 +477,7 @@ public class ManageVehicle {
         }
         System.out.println(monthLine);
 
-        // 打印数字
+        // Print numbers
         StringBuilder countLine = new StringBuilder();
         for (int c : counts) {
             countLine.append(padCenter(String.valueOf(c), colWidth));

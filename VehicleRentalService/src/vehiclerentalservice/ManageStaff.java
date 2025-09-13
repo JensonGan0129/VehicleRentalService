@@ -306,9 +306,10 @@ public class ManageStaff {
             System.out.println("2. Vehicle");
             System.out.println("3. Rental Management");
             System.out.println("4. Staff Details");
-            System.out.println("5. Logout");
+            System.out.println("5. Payment Details");
+            System.out.println("6. Logout");
 
-            option = validation(1, 5);
+            option = validation(1, 6);
 
             switch (option) {
                 case 1:
@@ -331,11 +332,16 @@ public class ManageStaff {
                         return; // directly back to menu
                     }
                     break;
-                case 5:
-                    System.out.println("Logout successful!");
 
+                case 5:
+                    ManagePayment.paymentMenu();
+                    break;
+
+                case 6:
+                    System.out.println("Logout successful!");
+                    break;
             }
-        } while (option != 5);
+        } while (option != 6);
 
         TextFile.writeStaff(staff);
     }
@@ -356,9 +362,9 @@ public class ManageStaff {
             System.out.println("1. All Member Details");
             System.out.println("2. Search Member");
             System.out.println("3. Modify Member Details");
-            System.out.println("4. History Of Renter");
+            System.out.println("4. Search Member's History Of Rental");
             System.out.println("5. Delete Member");
-            System.out.println("6. Filter Memeber By Register Date");
+            System.out.println("6. Filter Memebers By Register Date");
             System.out.println("7. Back");
 
             option = validation(1, 7);
@@ -374,7 +380,7 @@ public class ManageStaff {
                     modifyMemberDetail();
                     break;
                 case 4:
-                    // diaplay history of rent
+                    searchMemberRentalHistory();
                     break;
                 case 5:
                     deleteMemberAccount();
@@ -715,6 +721,94 @@ public class ManageStaff {
                 System.out.println("Back Now...");
                 break;
         }
+    }
+
+    public void searchMemberRentalHistory() {
+        System.out.print("Enter Member ID to view rental history: ");
+        String memberID = scanner.nextLine().trim();
+
+        // Check if member exists
+        Member foundMember = null;
+        for (Member m : member) {
+            if (m.getMemberId().equalsIgnoreCase(memberID)) {
+                foundMember = m;
+                break;
+            }
+        }
+
+        if (foundMember == null) {
+            System.out.println("Member not found!");
+            System.out.print("Press ENTER to continue...");
+            scanner.nextLine();
+            return;
+        }
+
+        // Load rental records
+        ArrayList<Rental> allRentals = TextFile.loadRentals();
+        ArrayList<Rental> memberRentals = new ArrayList<>();
+
+        // Find all rentals for this member
+        for (Rental rental : allRentals) {
+            if (rental.getCustomerID().equalsIgnoreCase(memberID)) {
+                memberRentals.add(rental);
+            }
+        }
+
+        if (memberRentals.isEmpty()) {
+            System.out.println("\nNo rental history found for Member ID: " + memberID);
+            System.out.print("Press ENTER to continue...");
+            scanner.nextLine();
+            return;
+        }
+
+        // Display member info
+        System.out.println("\n" + "=".repeat(80));
+        System.out.println("RENTAL HISTORY FOR: " + foundMember.getName() + " (ID: " + memberID + ")");
+        System.out.println("=".repeat(100));
+
+        // Display rental header
+        System.out.printf("%-8s | %-10s | %-12s | %-12s | %-12s | %-8s | %-12s | %-10s%n",
+                "RentalID", "VehicleID", "Brand", "Model", "Start Date", "Days", "Amount", "Status");
+        System.out.println("-".repeat(100));
+
+        // Calculate totals
+        double totalAmount = 0;
+        int totalRentals = memberRentals.size();
+        int activeRentals = 0;
+        int completedRentals = 0;
+
+        // Display each rental
+        for (Rental rental : memberRentals) {
+            System.out.printf("%-8s | %-10s | %-12s | %-12s | %-12s | %-8d | RM%-10.2f | %-10s%n",
+                    rental.getRentalID(),
+                    rental.getVehicleID(),
+                    rental.getVehicleBrand().length() > 12 ? rental.getVehicleBrand().substring(0, 9) + "..." : rental.getVehicleBrand(),
+                    rental.getVehicleModel().length() > 12 ? rental.getVehicleModel().substring(0, 9) + "..." : rental.getVehicleModel(),
+                    rental.getStartDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+                    rental.getDays(),
+                    rental.getTotalAmount(),
+                    rental.getStatus());
+
+            totalAmount += rental.getTotalAmount();
+
+            if (rental.getStatus().equals("ACTIVE")) {
+                activeRentals++;
+            } else if (rental.getStatus().equals("COMPLETED")) {
+                completedRentals++;
+            }
+        }
+
+        // Display summary
+        System.out.println("-".repeat(90));
+        System.out.println("RENTAL SUMMARY:");
+        System.out.println("Total Rentals: " + totalRentals);
+        System.out.println("Active Rentals: " + activeRentals);
+        System.out.println("Completed Rentals: " + completedRentals);
+        System.out.printf("Total Amount: RM%.2f%n", totalAmount);
+        System.out.println("=".repeat(80));
+
+        System.out.print("Press ENTER to continue...");
+        scanner.nextLine();
     }
 
     //modify member details,information
