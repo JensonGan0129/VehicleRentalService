@@ -7,6 +7,6 @@ M0008|Tan Mei Mei|086445674637|0647893768|tan@gmail.com|What city were you born?
 M0009|Tan Thong Yu|086475453637|0649873588|yu@gmail.com|What city were you born?|Seremban|qwer1234|11/09/2025 15:58:08
 M0090|gg|086479084637|0647887688|jj@gmail.com|who are u|jj|qwer1234|11/09/2025 15:58:08
 A0129|Jenson Gan|050129050275|0172845866|gan@gmail.com|mum name|ycl|0129|11/09/2025 15:58:08
-M0001|Gan Shun Quan|050129050275|0172845866|shunquan0129@gmail.com|mum name|yang chi ling|qwer1234|11/09/2025 15:58:45|400.0
+M0001|Gan Shun Quan|050129050275|0172845866|shunquan0129@gmail.com|mum name|yang chi ling|qwer1234|11/09/2025 15:58:45
 M1009|Chock Han Dong|051009051234|0172856988|chd@gmail.com|mum name|kmy|qwer1234|11/09/2025 15:59:07
 alfred|alfred|123456789090|123456789090|a@gmail.com|mum name|kmy|abc123123|11/09/2025 15:59:07

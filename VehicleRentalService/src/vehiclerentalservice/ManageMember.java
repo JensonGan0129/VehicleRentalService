@@ -300,27 +300,28 @@ public class ManageMember {
 
         return data;
     }
-
+    
     public int validation(int min, int max) {
-        int option = -1;
-        while (true) {
-            try {
-                System.out.print("\nEnter option (" + min + "-" + max + ") > ");
-                option = Integer.parseInt(scanner.nextLine()); 
+            int option = -1;
+            while (true) {
+                try {
+                    System.out.print("\nEnter option (" + min + "-" + max + ") > ");
+                    option = Integer.parseInt(scanner.nextLine()); 
 
-                if (option < min || option > max) {
-                    throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
+                    if (option < min || option > max) {
+                        throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
+                    }
+                    break; 
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid input! Please enter a number.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
                 }
-                break; 
-
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input! Please enter a number.");
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
             }
+            return option;
         }
-        return option;
-    }
+    
 
     public void memberMenu(int loginId) {
         int option, x = 0;

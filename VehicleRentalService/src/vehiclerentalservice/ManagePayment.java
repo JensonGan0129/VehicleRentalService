@@ -16,7 +16,7 @@ public class ManagePayment {
             System.out.println("2. View Monthly Top-Up Report");
             System.out.println("3. Refund Payment");
             System.out.println("4. View Refund History");
-            System.out.println("5. Back");
+            System.out.println("0. Back to Staff Menu");
             System.out.print("\nChoose option: ");
 
             String choice = sc.nextLine().trim();
@@ -34,11 +34,15 @@ public class ManagePayment {
                     viewRefundHistory();
                     break;
                 case "5":
-                    break;
+                    return;
                 default:
                     System.out.println("Invalid option. Try again.");
+                    
+                
             }
+            
         }
+        
     }
 
     // ========== VIEW ALL PAYMENTS ==========
