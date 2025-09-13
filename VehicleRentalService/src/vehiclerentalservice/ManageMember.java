@@ -300,27 +300,28 @@ public class ManageMember {
 
         return data;
     }
-
+    
     public int validation(int min, int max) {
-        int option = -1;
-        while (true) {
-            try {
-                System.out.print("\nEnter option (" + min + "-" + max + ") > ");
-                option = Integer.parseInt(scanner.nextLine()); 
+            int option = -1;
+            while (true) {
+                try {
+                    System.out.print("\nEnter option (" + min + "-" + max + ") > ");
+                    option = Integer.parseInt(scanner.nextLine()); 
 
-                if (option < min || option > max) {
-                    throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
+                    if (option < min || option > max) {
+                        throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
+                    }
+                    break; 
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid input! Please enter a number.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
                 }
-                break; 
-
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input! Please enter a number.");
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
             }
+            return option;
         }
-        return option;
-    }
+    
 
     public void memberMenu(int loginId) {
         int option, x = 0;
@@ -330,7 +331,7 @@ public class ManageMember {
             System.out.println("===========================");
             System.out.println("1. Rent RV Now");
             System.out.println("2. Rental History");
-            System.out.println("3. Bank");
+            System.out.println("3. Top Up");
             System.out.println("4. Member Details");
             System.out.println("5. Logout");
 
@@ -349,8 +350,7 @@ public class ManageMember {
                     break;
 
                 case 3:
-                    // Bank functionality - you can implement later
-                    System.out.println("Bank functionality - Coming Soon!");
+                    TopUp.startTopUp(member.get(loginId).getMemberId()); 
                     back();
                     break;
 

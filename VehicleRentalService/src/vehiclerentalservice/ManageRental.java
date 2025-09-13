@@ -98,36 +98,18 @@ public class ManageRental {
         System.out.println("Rental Days: " + days);
         System.out.println("Daily Rate: RM" + String.format("%.2f", selectedVehicle.getPricePerDay()));
         System.out.println("Total Amount: RM" + String.format("%.2f", totalAmount));
-
+        
         // Confirm rental
         System.out.print("Confirm rental? (1 = Yes, 0 = No): ");
         int confirm = validation(0, 1);
 
         if (confirm == 1) {
-            // Create new rental
-            String rentalID = "R" + String.format("%04d", rentalCounter++);
-            Rental newRental = new Rental(
-                    rentalID,
-                    currentMember.getMemberId(),
-                    currentMember.getName(),
-                    selectedVehicle.getVehicleID(),
-                    selectedVehicle.getBrand(),
-                    selectedVehicle.getModel(),
-                    startDate,
-                    endDate,
-                    selectedVehicle.getPricePerDay()
-            );
-            // Add to rental list
-            rentals.add(newRental);
-
-            // Update vehicle availability
-            selectedVehicle.setAvailable(false);
-
-            // Save to files
-            saveRentals();
-            TextFile.writeVehicles(vehicles);
-
-            System.out.println("Rental successful! Your rental ID is: " + rentalID);
+            Report.generateReport(currentMember,
+                      selectedVehicle,
+                      days,
+                      selectedVehicle.getPricePerDay(),
+                      startDate,
+                      endDate);
         } else {
             System.out.println("Rental cancelled.");
         }
