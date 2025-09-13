@@ -19,3 +19,4 @@ C0019|Cadillac|Escalade Camper|580.0|Luxury|false|false|Luxury SUV camper with h
 C0004|Ford|Transit Custom Nugget|200.0|Standard|true|false|Reliable camper with practical layout
 C0014|Honda|Stepwgn PopTop|195.0|Standard|false|false|Practical camper with pop-top roof
 C0012|Mazda|Bongo Friendee|168.5|Standard|true|false|Compact camper popular in Japan
+V0129|bm|bmw|999.0|Standard|true|true|
