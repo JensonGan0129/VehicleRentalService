@@ -34,10 +34,8 @@ class TextFile {
 
                     LocalDateTime registrationDateTime;
                     if (data.length >= 9 && !data[8].isEmpty()) {
-                        // 如果文件中有注册时间
                         registrationDateTime = LocalDateTime.parse(data[8], dateTimeFormatter);
                     } else {
-                        // 如果是旧数据，设为当前时间
                         registrationDateTime = LocalDateTime.now();
                     }
 
@@ -100,7 +98,7 @@ class TextFile {
                         + member.get(i).getQuestion() + "|"
                         + member.get(i).getAnswer() + "|"
                         + member.get(i).getPassword() + "|"
-                        + member.get(i).getRegistrationDateTime().format(dateTimeFormatter) + "\n" // 添加这一行
+                        + member.get(i).getRegistrationDateTime().format(dateTimeFormatter) + "\n"
                 );
             }
 
