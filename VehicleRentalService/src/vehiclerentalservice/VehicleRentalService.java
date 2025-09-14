@@ -40,9 +40,9 @@ public class VehicleRentalService {
     public static int mainMenu() {
 
         int option;
-        System.out.println("============================================");
+        System.out.println("==============================================");
         System.out.println("Welcome To Recreational Vehicle Service System");
-        System.out.println("============================================");
+        System.out.println("==============================================");
         System.out.println("1. Member");
         System.out.println("2. Staff");
         System.out.println("3. Exit");
