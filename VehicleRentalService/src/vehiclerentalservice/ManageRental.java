@@ -177,7 +177,6 @@ public class ManageRental {
             TextFile.writeVehicles(vehicles);
 
             System.out.println("\nVehicle returned successfully!");
-            System.out.println("Final amount: RM" + String.format("%.2f", rentalToReturn.getTotalAmount()));
         } else {
             System.out.println("\nReturn cancelled.");
         }
