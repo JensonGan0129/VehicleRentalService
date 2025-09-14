@@ -329,7 +329,7 @@ public class ManageMember {
         do {
             System.out.println("\nWelcome " + member.get(loginId).getName());
             System.out.println("===========================");
-            System.out.println("1. Rent RV Now");
+            System.out.println("1. Rent RV & Return RV Now");
             System.out.println("2. Rental History");
             System.out.println("3. Top Up");
             System.out.println("4. Member Details");
@@ -346,12 +346,10 @@ public class ManageMember {
                 case 2:
                     ManageRental manageRental2 = new ManageRental();
                     manageRental2.displayRentalHistory(member.get(loginId).getMemberId());
-                    back();
                     break;
 
                 case 3:
                     TopUp.startTopUp(member.get(loginId).getMemberId()); 
-                    back();
                     break;
 
                 case 4:
