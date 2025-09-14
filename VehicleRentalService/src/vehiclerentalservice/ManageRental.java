@@ -24,9 +24,6 @@ public class ManageRental {
     }
 
     private void loadRentals() {
-        // This method would load rentals from file
-        // For now, initialize with empty list
-        // You can implement TextFile.loadRentals() method later
         try {
             this.rentals = TextFile.loadRentals();
             // Update counter based on existing rentals
