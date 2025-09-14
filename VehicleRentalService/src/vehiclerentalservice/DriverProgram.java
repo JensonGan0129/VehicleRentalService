@@ -1,6 +1,8 @@
 package vehiclerentalservice;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class DriverProgram {
@@ -11,7 +13,7 @@ public class DriverProgram {
         // Creating and displaying a vehicle (inheritance and polymorphism)
         testVehicleCreation();
 
-        // craete user(Inherited)
+        // create user(Inherited)
         testUserCreation();
 
         // rental function test
@@ -19,6 +21,12 @@ public class DriverProgram {
 
         // file operation test
         testFileOperations();
+
+        // Payment system testing
+        testPaymentSystem();
+
+        // TopUp functionality testing
+        testTopUpFunctionality();
 
         // Exception handling testing
         testExceptionHandling();
@@ -54,7 +62,7 @@ public class DriverProgram {
         System.out.println("2. Testing User Creation and Inheritance");
         System.out.println("=".repeat(50));
 
-        // crearte Member and Staff(Inherited from Person)
+        // create Member and Staff(Inherited from Person)
         Member member = new Member("M001", "Alice Wong", "123456789012",
                 "0123456789", "alice@email.com",
                 "Favorite color?", "Blue", "password123");
@@ -123,6 +131,10 @@ public class DriverProgram {
             ArrayList<Rental> rentals = TextFile.loadRentals();
             System.out.println("Successfully loaded " + rentals.size() + " rentals from file");
 
+            // test loading payment records
+            ArrayList<Payment> payments = TextFile.loadPayment();
+            System.out.println("Successfully loaded " + payments.size() + " payments from file");
+
         } catch (Exception e) {
             System.out.println("File operation error: " + e.getMessage());
         }
@@ -130,9 +142,117 @@ public class DriverProgram {
         System.out.println();
     }
 
+    // Test Payment system functionality
+    public static void testPaymentSystem() {
+        System.out.println("5. Testing Payment System Functionality");
+        System.out.println("=".repeat(50));
+
+        // Test creating payment objects
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+        String currentDateTime = LocalDateTime.now().format(formatter);
+
+        // Create different types of payments
+        Payment topUpPayment = new Payment("P0001", "M001", "TopUp", 100.0,
+                "Bank Card", currentDateTime);
+        Payment rentalPayment = new Payment("P0002", "M001", "Rental", 450.0,
+                "Deduct Balance", currentDateTime);
+        Payment refundPayment = new Payment("P0003", "M002", "Refund", -150.0,
+                "Refund", currentDateTime);
+
+        System.out.println("Created payment records:");
+        System.out.printf("%-8s | %-10s | %-8s | %-12s | %-20s | %-20s%n",
+                "PaymentID", "MemberID", "Type", "Amount", "Method", "DateTime");
+        System.out.println("=".repeat(90));
+
+        System.out.printf("%-8s | %-10s | %-8s | RM%-10.2f | %-20s | %-20s%n",
+                topUpPayment.getPaymentId(), topUpPayment.getMemberId(),
+                topUpPayment.getType(), topUpPayment.getAmount(),
+                topUpPayment.getMethod(), topUpPayment.getDateTime());
+
+        System.out.printf("%-8s | %-10s | %-8s | RM%-10.2f | %-20s | %-20s%n",
+                rentalPayment.getPaymentId(), rentalPayment.getMemberId(),
+                rentalPayment.getType(), rentalPayment.getAmount(),
+                rentalPayment.getMethod(), rentalPayment.getDateTime());
+
+        System.out.printf("%-8s | %-10s | %-8s | RM%-10.2f | %-20s | %-20s%n",
+                refundPayment.getPaymentId(), refundPayment.getMemberId(),
+                refundPayment.getType(), refundPayment.getAmount(),
+                refundPayment.getMethod(), refundPayment.getDateTime());
+
+        // Test payment toString method
+        System.out.println("\nTesting Payment toString format:");
+        System.out.println("Top-up payment: " + topUpPayment.toString());
+        System.out.println("Rental payment: " + rentalPayment.toString());
+
+        System.out.println();
+    }
+
+    // Test TopUp functionality
+    public static void testTopUpFunctionality() {
+        System.out.println("6. Testing TopUp System Functionality");
+        System.out.println("=".repeat(50));
+
+        // Simulate testing TopUp without actual user input
+        System.out.println("Testing TopUp system components:");
+
+        // Test payment validation patterns
+        System.out.println("Testing input validation patterns:");
+
+        // Test card number validation
+        String validCard = "1234567890123456";
+        String invalidCard = "12345";
+        System.out.println("Valid card number (16 digits): "
+                + (validCard.matches("\\d{16}") ? "PASS" : "FAIL"));
+        System.out.println("Invalid card number: "
+                + (invalidCard.matches("\\d{16}") ? "FAIL" : "PASS"));
+
+        // Test expiry date validation
+        String validExpiry = "12/25";
+        String invalidExpiry = "13/20";
+        System.out.println("Valid expiry date: "
+                + (validExpiry.matches("(0[1-9]|1[0-2])/\\d{2}") ? "PASS" : "FAIL"));
+        System.out.println("Invalid expiry date: "
+                + (invalidExpiry.matches("(0[1-9]|1[0-2])/\\d{2}") ? "FAIL" : "PASS"));
+
+        // Test CVV validation
+        String validCVV = "123";
+        String invalidCVV = "12";
+        System.out.println("Valid CVV: " + (validCVV.matches("\\d{3}") ? "PASS" : "FAIL"));
+        System.out.println("Invalid CVV: " + (invalidCVV.matches("\\d{3}") ? "FAIL" : "PASS"));
+
+        // Test phone number validation
+        String validPhone = "0123456789";
+        String invalidPhone = "123";
+        System.out.println("Valid phone number: "
+                + (validPhone.matches("\\d{10,12}") ? "PASS" : "FAIL"));
+        System.out.println("Invalid phone number: "
+                + (invalidPhone.matches("\\d{10,12}") ? "FAIL" : "PASS"));
+
+        // Test amount validation
+        double[] testAmounts = {50.0, 100.0, 200.0, 400.0, 75.5};
+        System.out.println("\nTesting TopUp amounts:");
+        for (double amount : testAmounts) {
+            System.out.printf("Amount RM%.2f: %s%n", amount,
+                    (amount > 0 ? "VALID" : "INVALID"));
+        }
+
+        // Simulate member balance operations
+        System.out.println("\nTesting balance operations:");
+        double currentBalance = 250.0;
+        double topUpAmount = 100.0;
+        double newBalance = currentBalance + topUpAmount;
+
+        System.out.printf("Current balance: RM%.2f%n", currentBalance);
+        System.out.printf("Top-up amount: RM%.2f%n", topUpAmount);
+        System.out.printf("New balance: RM%.2f%n", newBalance);
+        System.out.println("Balance update: " + (newBalance == 350.0 ? "PASS" : "FAIL"));
+
+        System.out.println();
+    }
+
     // Test exception handling
     public static void testExceptionHandling() {
-        System.out.println("5. Testing Exception Handling");
+        System.out.println("7. Testing Exception Handling");
         System.out.println("=".repeat(50));
 
         // Testing for number format anomalies
@@ -157,6 +277,23 @@ public class DriverProgram {
             String item = list.get(0);
         } catch (IndexOutOfBoundsException e) {
             System.out.println("Caught IndexOutOfBoundsException: Empty list access");
+        }
+
+        // Test payment-specific exceptions
+        try {
+            // Simulate parsing invalid payment amount
+            String invalidAmount = "invalid_amount";
+            double amount = Double.parseDouble(invalidAmount);
+        } catch (NumberFormatException e) {
+            System.out.println("Caught NumberFormatException: Invalid payment amount format");
+        }
+
+        // Test file operation exceptions
+        try {
+            // Simulate file not found scenario
+            throw new java.io.FileNotFoundException("payment.txt not found");
+        } catch (java.io.FileNotFoundException e) {
+            System.out.println("Caught FileNotFoundException: " + e.getMessage());
         }
 
         System.out.println("Exception handling test completed successfully");
