@@ -417,6 +417,7 @@ public class ManageStaff {
                     for (Member m : member) {
                         printMember(m);
                     }
+                    displayTotalCount(); // display total
                     System.out.print("\nPress ENTER to return to menu.....");
                     scanner.nextLine();
                     break;
@@ -428,26 +429,36 @@ public class ManageStaff {
                     for (Member m : member) {
                         printMember(m);
                     }
+                    displayTotalCount(); // display total
                     System.out.print("\nPress ENTER to return to menu.....");
                     scanner.nextLine();
                     break;
-                case 3:
+
+                case 3: // All Member Details
                     System.out.println("\t\t\t\t\t\tAll Member Details");
                     System.out.println("===================================================================================================================");
                     System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", "ID", "Name", "IC", "Phone Number", "Email");
                     System.out.println("===================================================================================================================");
                     for (Member m : member) {
-                        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail());
+                        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n",
+                                m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail());
                     }
-
+                    displayTotalCount(); // display total
                     System.out.print("\nPress ENTER to return to menu.....");
                     scanner.nextLine();
                     break;
-                case 4:
+
+                case 4: // Back
                     break;
             }
         } while (option != 4);
+    }
 
+// display total memeber number
+    private void displayTotalCount() {
+        System.out.println("\n" + "=".repeat(50));
+        System.out.println("Total Members: " + member.size());
+        System.out.println("=".repeat(50));
     }
 
     // Sort by ID
