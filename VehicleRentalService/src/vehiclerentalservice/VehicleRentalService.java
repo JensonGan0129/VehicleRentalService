@@ -83,21 +83,18 @@ public class VehicleRentalService {
                                 loginId = manageMember.memberLogin();
                                 if (loginId != -1) {
                                     manageMember.memberMenu(loginId);
-//                                    manageMember.memberMenu(loginId, inventory, bank, order);
                                 } else {
                                     System.out.println("Login Unsuccessful!!");
                                 }
                                 break;
                             case 2:
                                 loginId = manageMember.memberReg();
-//                                manageMember.memberMenu(loginId, inventory, bank, order);
                                 break;
                             case 3:
                                 loginId = manageMember.memberForgotPassword();
                                 if (loginId != -1) {
                                     back();
                                     manageMember.memberMenu(loginId);
-//                                    manageMember.memberMenu(loginId, inventory, bank, order);
                                 } else {
                                     System.out.println("Login Unsuccessful!!");
                                 }
@@ -115,20 +112,17 @@ public class VehicleRentalService {
                                 loginId = manageStaff.staffLogin();
                                 if (loginId != -1) {
                                     manageStaff.staffMenu(loginId);
-//                                    manageStaff.staffMenu(loginId, inventory, bank, order, purchase);
                                 } else {
                                     System.out.println("Login Unsuccessful!!");
                                 }
                                 break;
                             case 2:
                                 loginId = manageStaff.staffReg();
-//                                manageStaff.staffMenu(loginId, inventory, bank, order, purchase);
                                 break;
                             case 3:
                                 loginId = manageStaff.staffForgotPassword();
                                 if (loginId != -1) {
                                     back();
-//                                    manageStaff.staffMenu(loginId, inventory, bank, order, purchase);
                                 } else {
                                     System.out.println("Login Unsuccessful!!");
                                 }

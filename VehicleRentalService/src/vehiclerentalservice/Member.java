@@ -10,7 +10,7 @@ public class Member extends Person {
     public Member(String memberId, String name, String ic, String phoneNo, String email,
             String question, String answer, String password) {
         super(memberId, name, ic, phoneNo, email, question, answer, password);
-        this.registrationDateTime = LocalDateTime.now(); // 添加这一行
+        this.registrationDateTime = LocalDateTime.now(); 
     }
 
     public Member(String memberId, String name, String ic, String phoneNo, String email,
@@ -53,7 +53,7 @@ public class Member extends Person {
                 + "\nIC = " + ic
                 + "\nPhone Number = " + phoneNo
                 + "\nEmail = " + email
-                + "\nRegistration Date = " + getFormattedRegistrationDateTime() // 添加这一行
+                + "\nRegistration Date = " + getFormattedRegistrationDateTime() 
                 + "\nQuestion = " + question
                 + "\nAnswer = " + answer
                 + "\nPassword = " + password;
