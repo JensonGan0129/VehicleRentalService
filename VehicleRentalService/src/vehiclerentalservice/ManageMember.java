@@ -300,34 +300,43 @@ public class ManageMember {
 
         return data;
     }
-    
+
     public int validation(int min, int max) {
-            int option = -1;
-            while (true) {
-                try {
-                    System.out.print("\nEnter option (" + min + "-" + max + ") > ");
-                    option = Integer.parseInt(scanner.nextLine()); 
+        int option = -1;
+        while (true) {
+            try {
+                System.out.print("\nEnter option (" + min + "-" + max + ") > ");
+                option = Integer.parseInt(scanner.nextLine());
 
-                    if (option < min || option > max) {
-                        throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
-                    }
-                    break; 
-
-                } catch (NumberFormatException e) {
-                    System.out.println("Invalid input! Please enter a number.");
-                } catch (IllegalArgumentException e) {
-                    System.out.println(e.getMessage());
+                if (option < min || option > max) {
+                    throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
                 }
+                break;
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
-            return option;
         }
-    
+        return option;
+    }
 
     public void memberMenu(int loginId) {
         int option, x = 0;
 
         do {
+  
+            member = TextFile.loadMember();
+
+
+            if (loginId >= member.size()) {
+                System.out.println("Session expired. Please login again.");
+                return;
+            }
+
             System.out.println("\nWelcome " + member.get(loginId).getName());
+            System.out.println("Current Balance: RM" + String.format("%.2f", member.get(loginId).getBalance()));
             System.out.println("===========================");
             System.out.println("1. Rent RV & Return RV Now");
             System.out.println("2. Rental History");
@@ -349,7 +358,9 @@ public class ManageMember {
                     break;
 
                 case 3:
-                    TopUp.startTopUp(member.get(loginId).getMemberId()); 
+                    TopUp.startTopUp(member.get(loginId).getMemberId());
+                    member = TextFile.loadMember();
+                    System.out.println("Balance updated successfully!");
                     break;
 
                 case 4:
@@ -360,7 +371,7 @@ public class ManageMember {
                     break;
                 case 5:
                     System.out.println("Logout successful!");
-
+                    break;
             }
         } while (option != 5);
 
