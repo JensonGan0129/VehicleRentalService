@@ -35,21 +35,11 @@ class TextFile {
                     LocalDateTime registrationDateTime;
                     if (data.length >= 9 && !data[8].isEmpty()) {
                         registrationDateTime = LocalDateTime.parse(data[8], dateTimeFormatter);
-                    } else {
+                    } else {                 
                         registrationDateTime = LocalDateTime.now();
                     }
 
-                    double balance = 0.0;
-                    if (data.length >= 10 && !data[9].isEmpty()) {
-                        try {
-                            balance = Double.parseDouble(data[9]);
-                        } catch (NumberFormatException e) {
-                            balance = 0.0;
-                        }
-                    }
-
-
-                    Member memberTemp = new Member(id, name, ic, phoneNo, email, question, answer, pass, registrationDateTime, balance);
+                    Member memberTemp = new Member(id, name, ic, phoneNo, email, question, answer, pass, registrationDateTime);
                     member.add(memberTemp);
                 }
             }
@@ -108,8 +98,7 @@ class TextFile {
                         + member.get(i).getQuestion() + "|"
                         + member.get(i).getAnswer() + "|"
                         + member.get(i).getPassword() + "|"
-                        + member.get(i).getRegistrationDateTime().format(dateTimeFormatter) + "|"
-                        + member.get(i).getBalance() + "\n" 
+                        + member.get(i).getRegistrationDateTime().format(dateTimeFormatter) + "\n" // 添加这一行
                 );
             }
 
@@ -119,7 +108,7 @@ class TextFile {
             e.printStackTrace();
         }
     }
-
+    
     public static ArrayList<Payment> loadPayment() {
         ArrayList<Payment> payments = new ArrayList<>();
         try {
@@ -154,12 +143,12 @@ class TextFile {
             FileWriter myWriter = new FileWriter("payment.txt");
             for (Payment p : payments) {
                 myWriter.write(
-                        p.getPaymentId() + "|"
-                        + p.getMemberId() + "|"
-                        + p.getType() + "|"
-                        + p.getAmount() + "|"
-                        + p.getMethod() + "|"
-                        + p.getDateTime() + "\n"
+                    p.getPaymentId() + "|"
+                    + p.getMemberId() + "|"
+                    + p.getType() + "|"
+                    + p.getAmount() + "|"
+                    + p.getMethod() + "|"
+                    + p.getDateTime() + "\n"
                 );
             }
             myWriter.close();
@@ -168,7 +157,7 @@ class TextFile {
             e.printStackTrace();
         }
     }
-
+    
     public static void appendPayment(Payment payment) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("payment.txt", true))) {
             writer.write(payment.toString());
@@ -222,7 +211,7 @@ class TextFile {
                     boolean feature = Boolean.parseBoolean(data[5]);
                     boolean available = Boolean.parseBoolean(data[6]);
                     String description = data[7];
-
+                    
                     if (type.equalsIgnoreCase("Standard")) {
                         vehicles.add(new StandardCamperVan(id, brand, model, price, feature, available, description));
                     } else if (type.equalsIgnoreCase("Luxury")) {
@@ -244,11 +233,11 @@ class TextFile {
                 if (v instanceof StandardCamperVan) {
                     StandardCamperVan sc = (StandardCamperVan) v;
                     writer.write(sc.getVehicleID() + "|" + sc.getBrand() + "|" + sc.getModel() + "|"
-                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + "|" + sc.getDescription() + "\n");
+                            + sc.getPricePerDay() + "|Standard|" + sc.isHasKitchen() + "|" + sc.isAvailable() + "|" + sc.getDescription()+"\n");
                 } else if (v instanceof LuxuryCamperVan) {
                     LuxuryCamperVan lc = (LuxuryCamperVan) v;
                     writer.write(lc.getVehicleID() + "|" + lc.getBrand() + "|" + lc.getModel() + "|"
-                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() + "|" + lc.getDescription() + "\n");
+                            + lc.getPricePerDay() + "|Luxury|" + lc.isHasLuxuryBed() + "|" + lc.isAvailable() + "|" +lc.getDescription()+ "\n");
                 }
             }
             writer.close();
@@ -310,16 +299,15 @@ class TextFile {
                         rentals.add(rental);
 
                     } catch (Exception e) {
-                     
-                        // System.out.println("Error parsing rental data: " + e.getMessage());
+                        System.out.println("Error parsing rental data: " + e.getMessage());
                     }
                 }
             }
-            // System.out.println("Rentals loaded successfully. Total: " + rentals.size());
+            System.out.println("Rentals loaded successfully. Total: " + rentals.size());
         } catch (FileNotFoundException e) {
-           
+            
         } catch (IOException e) {
-            // System.out.println("Error loading rentals: " + e.getMessage());
+            System.out.println("Error loading rentals: " + e.getMessage());
         }
 
         return rentals;
