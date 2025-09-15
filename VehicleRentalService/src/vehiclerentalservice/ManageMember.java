@@ -119,6 +119,8 @@ public class ManageMember {
 
         Member temp = new Member(id, name, ic, phoneNo, email, ques, answer, pass);
         member.add(temp);
+        
+        TextFile.writeMember(member);
 
         System.out.println("Register Successful, Login Now!\n");
         return member.size() - 1;
@@ -140,6 +142,9 @@ public class ManageMember {
                     System.out.print("Enter new password : ");
                     temp = scanner.nextLine();
                     member.get(i).setPassword(temp);
+                    
+                    TextFile.writeMember(member);
+                    
                     System.out.println("Change successful!");
                     return i; // successful change
                 } else {
@@ -171,18 +176,27 @@ public class ManageMember {
     }
 
     public void printHeader() {
-        System.out.println("===================================================================================================================");
-        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n", "ID", "Name", "IC", "Phone Number", "Email");
-        System.out.println("===================================================================================================================");
+        System.out.println("=================================================================================================================================");
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s | %-12s \n", 
+                          "ID", "Name", "IC", "Phone Number", "Email", "Balance");
+        System.out.println("=================================================================================================================================");
     }
 
     public int memberDetail(int loginId, Member m) {
         int option, x;
         String data;
         System.out.println("\n\t\t\t\t\t\tMember Detail");
-        printHeader();
-        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s \n",
-                m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail());
+
+        // Updated header to include balance
+        System.out.println("=================================================================================================================================");
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s | %-12s \n", 
+                          "ID", "Name", "IC", "Phone Number", "Email", "Balance");
+        System.out.println("=================================================================================================================================");
+
+        // Get member balance and display it
+        double balance = Report.getMemberBalance(m.getMemberId());
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s | RM%-10.2f \n",
+                m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail(), balance);
 
         System.out.println("\nModify\n======");
         System.out.println("1. Name");
@@ -300,43 +314,34 @@ public class ManageMember {
 
         return data;
     }
-
+    
     public int validation(int min, int max) {
-        int option = -1;
-        while (true) {
-            try {
-                System.out.print("\nEnter option (" + min + "-" + max + ") > ");
-                option = Integer.parseInt(scanner.nextLine());
+            int option = -1;
+            while (true) {
+                try {
+                    System.out.print("\nEnter option (" + min + "-" + max + ") > ");
+                    option = Integer.parseInt(scanner.nextLine()); 
 
-                if (option < min || option > max) {
-                    throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
+                    if (option < min || option > max) {
+                        throw new IllegalArgumentException("Input out of range! Please enter between " + min + " and " + max + ".");
+                    }
+                    break; 
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid input! Please enter a number.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
                 }
-                break;
-
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input! Please enter a number.");
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
             }
+            return option;
         }
-        return option;
-    }
+    
 
     public void memberMenu(int loginId) {
         int option, x = 0;
 
         do {
-  
-            member = TextFile.loadMember();
-
-
-            if (loginId >= member.size()) {
-                System.out.println("Session expired. Please login again.");
-                return;
-            }
-
             System.out.println("\nWelcome " + member.get(loginId).getName());
-            System.out.println("Current Balance: RM" + String.format("%.2f", member.get(loginId).getBalance()));
             System.out.println("===========================");
             System.out.println("1. Rent RV & Return RV Now");
             System.out.println("2. Rental History");
@@ -358,9 +363,7 @@ public class ManageMember {
                     break;
 
                 case 3:
-                    TopUp.startTopUp(member.get(loginId).getMemberId());
-                    member = TextFile.loadMember();
-                    System.out.println("Balance updated successfully!");
+                    TopUp.startTopUp(member.get(loginId).getMemberId()); 
                     break;
 
                 case 4:
@@ -371,7 +374,7 @@ public class ManageMember {
                     break;
                 case 5:
                     System.out.println("Logout successful!");
-                    break;
+
             }
         } while (option != 5);
 
@@ -384,4 +387,9 @@ public class ManageMember {
         q = scanner.nextLine();
     }
 
+    public void printMember(Member m) {
+        double balance = Report.getMemberBalance(m.getMemberId());
+        System.out.printf("%-7s | %-30s | %-14s | %-15s | %-35s | RM%-10.2f \n",
+                m.getMemberId(), m.getName(), m.getIc(), m.getPhoneNo(), m.getEmail(), balance);
+    }
 }

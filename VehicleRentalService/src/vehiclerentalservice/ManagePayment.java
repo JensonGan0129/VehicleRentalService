@@ -98,111 +98,55 @@ public class ManagePayment {
     }
 
     // ========== REFUND PAYMENT ==========
-private static void refundPayment() {
-    List<Payment> payments = TextFile.loadPayment();
-    if (payments.isEmpty()) {
-        System.out.println("No payment records found.");
-        return;
-    }
-
-    System.out.print("Enter Payment ID to refund: ");
-    String pid = sc.nextLine().trim();
-
-    Payment target = null;
-    for (Payment p : payments) {
-        if (p.getPaymentId().equalsIgnoreCase(pid)) {
-            target = p;
-            break;
-        }
-    }
-
-    if (target == null) {
-        System.out.println("Payment ID not found.");
-        return;
-    }
-
-    //Only Deduct Balance payments are refundable
-    if (!target.getMethod().equalsIgnoreCase("Deduct Balance")) {
-        System.out.println("This payment cannot be refunded. Only 'Deduct Balance' payments are refundable.");
-        return;
-    }
-
-    // Check if this payment has already been refunded
-    boolean alreadyRefunded = false;
-    String existingRefundId = "";
-    for (Payment p : payments) {
-        if (p.getType().equalsIgnoreCase("Refund") && 
-            p.getMemberId().equals(target.getMemberId()) &&
-            Math.abs(p.getAmount()) == target.getAmount() &&
-            p.getMethod().contains(target.getPaymentId())) {
-            alreadyRefunded = true;
-            existingRefundId = p.getPaymentId();
-            break;
-        }
-    }
-
-    if (alreadyRefunded) {
-        System.out.println("ERROR: This payment has already been refunded!");
-        System.out.println("Existing refund transaction ID: " + existingRefundId);
-        System.out.print("Are you sure you want to refund again? (y/n): ");
-        String confirmDuplicate = sc.nextLine().trim().toLowerCase();
-        if (!confirmDuplicate.equals("y")) {
-            System.out.println("Refund cancelled.");
+    private static void refundPayment() {
+        List<Payment> payments = TextFile.loadPayment();
+        if (payments.isEmpty()) {
+            System.out.println("No payment records found.");
             return;
         }
-        System.out.println("ERROR : Processing duplicate refund...");
+
+        System.out.print("Enter Payment ID to refund: ");
+        String pid = sc.nextLine().trim();
+
+        Payment target = null;
+        for (Payment p : payments) {
+            if (p.getPaymentId().equalsIgnoreCase(pid)) {
+                target = p;
+                break;
+            }
+        }
+
+        if (target == null) {
+            System.out.println("Payment ID not found.");
+            return;
+        }
+
+        // Rule: Only Deduct Balance payments are refundable
+        if (!target.getMethod().equalsIgnoreCase("Deduct Balance")) {
+            System.out.println("This payment cannot be refunded. Only 'Deduct Balance' payments are refundable.");
+            return;
+        }
+
+        // Process refund
+        double refundAmount = target.getAmount();
+        String refundId = generateNextPaymentId();
+        String dateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+
+        // refund stored as negative transaction
+        Payment refund = new Payment(refundId, target.getMemberId(), "Refund", -refundAmount, "Refund", dateTime);
+        TextFile.appendPayment(refund);
+
+        // return money to member balance
+        double currentBalance = Report.getMemberBalance(target.getMemberId());
+        double newBalance = currentBalance + refundAmount;
+        Report.updateMemberBalance(target.getMemberId(), newBalance);
+
+        System.out.println("========================");
+        System.out.println("\nRefund successful!");
+        System.out.println("Refund ID: " + refundId);
+        System.out.printf("Refund Amount: RM %.2f%n", refundAmount);
+        System.out.printf("New Balance for %s: RM %.2f%n", target.getMemberId(), newBalance);
     }
-
-    // Get current balance and calculate new balance
-    double currentBalance = Report.getMemberBalance(target.getMemberId());
-    double refundAmount = target.getAmount();
-    double newBalance = currentBalance + refundAmount;
-
-    System.out.println("\n===== REFUND CONFIRMATION =====");
-    System.out.printf("Payment ID: %s%n", target.getPaymentId());
-    System.out.printf("Member ID: %s%n", target.getMemberId());
-    System.out.printf("Original Amount: RM %.2f%n", refundAmount);
-    System.out.printf("Current Balance: RM %.2f%n", currentBalance);
-    System.out.printf("New Balance After Refund: RM %.2f%n", newBalance);
-    
-    System.out.print("Confirm refund? (y/n): ");
-    String confirm = sc.nextLine().trim().toLowerCase();
-    
-    if (!confirm.equals("y")) {
-        System.out.println("Refund cancelled.");
-        return;
-    }
-
-    // Process refund
-    String refundId = generateNextPaymentId();
-    String dateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
-
-    // Create refund payment record (negative amount) with reference to original payment
-    String refundDescription = "Refund for Payment " + target.getPaymentId();
-    Payment refund = new Payment(refundId, target.getMemberId(), "Refund", -refundAmount, refundDescription, dateTime);
-    TextFile.appendPayment(refund);
-
-    // Update member balance
-    Report.updateMemberBalance(target.getMemberId(), newBalance);
-
-    // Verify the update worked
-    double verifyBalance = Report.getMemberBalance(target.getMemberId());
-
-    System.out.println("\n========================");
-    System.out.println("Refund successful!");
-    System.out.println("Original Payment ID: " + target.getPaymentId());
-    System.out.println("Refund Transaction ID: " + refundId);
-    System.out.printf("Previous Balance: RM %.2f%n", currentBalance);
-    System.out.printf("Refund Amount: RM %.2f%n", refundAmount);
-    System.out.printf("Updated Balance: RM %.2f%n", newBalance);
-    System.out.printf("Verified Balance: RM %.2f%n", verifyBalance);
-    
-    if (Math.abs(verifyBalance - newBalance) > 0.01) {
-        System.out.println("ERROR: Balance verification failed!");
-    } else {
-        System.out.println("Balance verified successfully!");
-    }
-}
 
     // ========== REFUND HISTORY ==========
     private static void viewRefundHistory() {
