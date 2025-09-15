@@ -126,35 +126,72 @@ public class TopUp {
                 }
             }
 
-            // Step 3: Load all members and update the specific member's balance
-            ArrayList<Member> members = TextFile.loadMember();
-            boolean found = false;
-            double newBalance = 0;
-
-            for (Member member : members) {
-                if (member.getMemberId().trim().equalsIgnoreCase(memberId.trim())) {
-                    found = true;
-                    double currentBalance = member.getBalance();
-                    newBalance = currentBalance + amount;
-                    member.setBalance(newBalance);
-                    
-                    System.out.println("Member found: " + member.getName());
-                    System.out.println("Current Balance: RM" + String.format("%.2f", currentBalance));
-                    System.out.println("Top-up Amount: RM" + String.format("%.2f", amount));
-                    System.out.println("New Balance: RM" + String.format("%.2f", newBalance));
-                    break;
-                }
+            // Step 3: Read and update member.txt - FIXED INDEX ISSUE
+            File inputFile = new File("member.txt");
+            
+            if (!inputFile.exists()) {
+                System.out.println("Error: member.txt not found!");
+                return;
             }
+
+            List<String> lines = new ArrayList<>();
+            BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+            String line;
+            boolean found = false;
+            double newBalance = -1;
+
+            while ((line = reader.readLine()) != null) {
+                String[] fields = line.split("\\|");
+
+                // FIX: trim both IDs
+                if (fields[0].trim().equalsIgnoreCase(memberId.trim())) {
+                    found = true;
+
+                    double balance = 0;
+                    // FIXED: Check for balance at index 9 (10th field)
+                    if (fields.length >= 10) {
+                        try {
+                            balance = Double.parseDouble(fields[9].trim());
+                        } catch (NumberFormatException e) {
+                            balance = 0;
+                        }
+                    }
+
+                    newBalance = balance + amount;
+
+                    // FIXED: Ensure we have proper field structure
+                    String[] newFields = new String[10];
+                    System.arraycopy(fields, 0, newFields, 0, Math.min(fields.length, 9));
+                    
+                    // Fill missing fields with empty strings if needed
+                    for (int i = fields.length; i < 9; i++) {
+                        newFields[i] = "";
+                    }
+                    
+                    // Set balance at index 9
+                    newFields[9] = String.valueOf(newBalance);
+                    
+                    line = String.join("|", newFields);
+                }
+
+                lines.add(line);
+            }
+            reader.close();
 
             if (!found) {
                 System.out.println("Member ID not found: " + memberId);
                 return;
             }
 
-            // Step 4: Save all members back to file
-            TextFile.writeMember(members);
+            // Write everything back to member.txt
+            BufferedWriter writer = new BufferedWriter(new FileWriter(inputFile));
+            for (String l : lines) {
+                writer.write(l);
+                writer.newLine();
+            }
+            writer.close();
 
-            // Step 5: Record the top-up in payment.txt
+            // Step 4: Record the top-up in payment.txt
             try {
                 File paymentFile = new File("payment.txt");
                 int nextId = 1;
@@ -191,15 +228,14 @@ public class TopUp {
                 System.out.println("Error generating/saving payment record: " + e.getMessage());
             }
 
-            // Step 6: Show success
+            // Step 5: Show success
             System.out.println("\nTop-Up Successful!");
-            System.out.println("Amount: RM" + String.format("%.2f", amount));
+            System.out.println("Amount: RM" + amount);
             System.out.println("Payment Method: " + paymentDetails);
-            System.out.println("New Balance: RM" + String.format("%.2f", newBalance));
+            System.out.println("New Balance: RM" + newBalance);
             
-        } catch (Exception e) {
-            System.out.println("Error processing top-up: " + e.getMessage());
-            e.printStackTrace();
-        }
+            } catch (IOException e) {
+                System.out.println("Error processing file: " + e.getMessage());
+            }
     }
 }

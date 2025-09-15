@@ -773,14 +773,14 @@ public class ManageStaff {
         }
 
         // Display member info
-        System.out.println("\n" + "=".repeat(120));
+        System.out.println("\n" + "=".repeat(110));
         System.out.println("RENTAL HISTORY FOR: " + foundMember.getName() + " (ID: " + memberID + ")");
-        System.out.println("=".repeat(120));
+        System.out.println("=".repeat(110));
 
         // Display rental header
         System.out.printf("%-8s | %-10s | %-12s | %-12s | %-12s | %-8s | %-12s | %-10s%n",
                 "RentalID", "VehicleID", "Brand", "Model", "Start Date", "Days", "Amount", "Status");
-        System.out.println("-".repeat(120));
+        System.out.println("-".repeat(110));
 
         // Calculate totals
         double totalAmount = 0;
