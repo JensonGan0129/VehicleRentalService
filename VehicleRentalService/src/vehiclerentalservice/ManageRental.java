@@ -24,6 +24,9 @@ public class ManageRental {
     }
 
     private void loadRentals() {
+        // This method would load rentals from file
+        // For now, initialize with empty list
+        // You can implement TextFile.loadRentals() method later
         try {
             this.rentals = TextFile.loadRentals();
             // Update counter based on existing rentals
@@ -42,6 +45,8 @@ public class ManageRental {
     public void rentVehicle(String memberID) {
         System.out.println("\n=== Rent a Vehicle ===");
 
+        refreshMemberData();
+        
         // Find member
         Member currentMember = findMemberById(memberID);
         if (currentMember == null) {
@@ -190,14 +195,21 @@ public class ManageRental {
             return;
         }
 
-        displayRentalHeader();
+        displayRentalHeaderWithReturn();
         for (Rental rental : memberRentals) {
-            rental.displayRentalInfo();
+            displayRentalRowWithReturn(rental);
         }
 
         // Display summary statistics
         displayRentalStatistics(memberRentals);
     }
+    
+    private void displayRentalHeaderWithReturn() {
+        System.out.println("===========================================================================================================================================================================================");
+        System.out.printf("%-8s | %-10s | %-15s | %-8s | %-12s | %-12s | %-12s | %-12s | %-10s | %-12s | %-12s%n",
+                "RentalID", "MemberID", "Customer", "VehicleID", "Brand", "Model", "Start Date", "End Date", "Days", "Amount", "Return Date");
+        System.out.println("===========================================================================================================================================================================================");
+    }    
 
     // Method for staff to view all rentals
     public void displayAllRentals() {
@@ -208,22 +220,50 @@ public class ManageRental {
             return;
         }
 
-        displayRentalHeader();
+        displayRentalHeaderWithReturn();
         for (Rental rental : rentals) {
-            rental.displayRentalInfo();
+            displayRentalRowWithReturn(rental); // Use new method
         }
     }
+    
+    private void displayRentalRowWithReturn(Rental rental) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        // Determine what to show in return date column
+        String returnDateStr;
+        if (rental.getActualReturnDate() != null) {
+            returnDateStr = rental.getActualReturnDate().format(formatter);
+        } else if (rental.getStatus().equals("ACTIVE")) {
+            returnDateStr = "Not Returned";
+        } else {
+            returnDateStr = "N/A";
+        }
+
+        // Display the formatted row
+        System.out.printf("%-8s | %-10s | %-15s | %-8s | %-12s | %-12s | %-12s | %-12s | %-10s | RM%-9.2f | %-12s%n",
+                rental.getRentalID(),
+                rental.getCustomerID(),
+                rental.getCustomerName().length() > 15 ? rental.getCustomerName().substring(0, 12) + "..." : rental.getCustomerName(),
+                rental.getVehicleID(),
+                rental.getVehicleBrand().length() > 12 ? rental.getVehicleBrand().substring(0, 9) + "..." : rental.getVehicleBrand(),
+                rental.getVehicleModel().length() > 12 ? rental.getVehicleModel().substring(0, 9) + "..." : rental.getVehicleModel(),
+                rental.getStartDate().format(formatter),
+                rental.getEndDate().format(formatter),
+                rental.getDays(),
+                rental.getTotalAmount(),
+                returnDateStr);
+    }    
 
     // Method to display overdue rentals (for staff)
     public void displayOverdueRentals() {
         System.out.println("\n=== Overdue Rentals ===");
 
         boolean foundOverdue = false;
-        displayRentalHeader();
+        displayRentalHeaderWithReturn();
 
         for (Rental rental : rentals) {
             if (rental.isOverdue()) {
-                rental.displayRentalInfo();
+                displayRentalRowWithReturn(rental); // Use new method
                 foundOverdue = true;
             }
         }
@@ -338,6 +378,10 @@ public class ManageRental {
             }
         }
     }
+    
+    public void refreshMemberData() {
+        this.members = TextFile.loadMember();
+    }
 
     // Helper method to get count of available vehicles
     private int getAvailableVehiclesCount() {
@@ -441,6 +485,8 @@ public class ManageRental {
     public void rentalMenu(String memberID) {
         int option;
         do {
+            refreshMemberData();
+            
             System.out.println("\n=== Rental Management ===");
             System.out.println("1. Rent a Vehicle");
             System.out.println("2. Return a Vehicle");

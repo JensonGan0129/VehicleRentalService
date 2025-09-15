@@ -110,7 +110,7 @@ public class Report {
         
         bw.write(line);
         bw.newLine();
-        System.out.println("Rental saved as ACTIVE"); 
+        System.out.println("DEBUG: Rental saved as ACTIVE"); 
     } catch (IOException e) {
         System.out.println("Error saving rental: " + e.getMessage());
     }
@@ -173,56 +173,44 @@ public class Report {
     }
 
     public static void updateMemberBalance(String memberId, double newBalance) {   
-    File file = new File("member.txt");
-    List<String> lines = new ArrayList<>();
-    boolean memberFound = false;
+        File file = new File("member.txt");
+        List<String> lines = new ArrayList<>();
 
-    try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-        String line;
-        while ((line = br.readLine()) != null) {
-            String[] fields = line.split("\\|");
-            if (fields[0].equalsIgnoreCase(memberId)) {
-                memberFound = true;
-                
-                // Ensure we have exactly 10 fields with balance at index 9
-                String[] newFields = new String[10];
-                
-                // Copy existing fields
-                for (int i = 0; i < Math.min(fields.length, 9); i++) {
-                    newFields[i] = fields[i];
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] fields = line.split("\\|");
+                if (fields[0].equalsIgnoreCase(memberId)) {
+                    // Ensure we have at least 10 fields for balance
+                    if (fields.length >= 10) {
+                        fields[9] = String.valueOf(newBalance);
+                    } else {
+                        // Append balance if not exists
+                        String[] newFields = new String[10];
+                        System.arraycopy(fields, 0, newFields, 0, fields.length);
+                        for (int i = fields.length; i < 9; i++) {
+                            newFields[i] = "";
+                        }
+                        newFields[9] = String.valueOf(newBalance);
+                        fields = newFields;
+                    }
+                    line = String.join("|", fields);
                 }
-                
-                // Fill any missing fields with empty strings
-                for (int i = fields.length; i < 9; i++) {
-                    newFields[i] = "";
-                }
-                
-                // Set the balance field
-                newFields[9] = String.valueOf(newBalance);
-                
-                line = String.join("|", newFields);
+                lines.add(line);
             }
-            lines.add(line);
+        } catch (IOException e) {
+            System.out.println("Error reading member.txt: " + e.getMessage());
         }
-    } catch (IOException e) {
-        System.out.println("Error reading member.txt: " + e.getMessage());
-        return;
-    }
 
-    if (!memberFound) {
-        System.out.println("Member " + memberId + " not found in member.txt");
-        return;
-    }
-
-    try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
-        for (String l : lines) {
-            bw.write(l);
-            bw.newLine();
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
+            for (String l : lines) {
+                bw.write(l);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Error writing member.txt: " + e.getMessage());
         }
-    } catch (IOException e) {
-        System.out.println("Error writing member.txt: " + e.getMessage());
     }
-}
 
     // TOP-UP 
     private static double topUpBalance(String memberId, double currentBalance) {
@@ -390,7 +378,7 @@ public class Report {
             }
 
         } catch (IOException e) {
-            System.out.println("Error saving payment record: " + e.getMessage());
+            System.out.println(" Error saving payment record: " + e.getMessage());
         }
     }
 

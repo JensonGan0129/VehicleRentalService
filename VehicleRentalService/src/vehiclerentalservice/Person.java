@@ -1,4 +1,4 @@
- package vehiclerentalservice;
+package vehiclerentalservice;
 
 public abstract class Person {
     
