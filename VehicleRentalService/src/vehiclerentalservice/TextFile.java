@@ -39,7 +39,6 @@ class TextFile {
                         registrationDateTime = LocalDateTime.now();
                     }
 
-                    // 添加 balance 读取
                     double balance = 0.0;
                     if (data.length >= 10 && !data[9].isEmpty()) {
                         try {
@@ -49,7 +48,7 @@ class TextFile {
                         }
                     }
 
-                    // 使用新的构造器
+
                     Member memberTemp = new Member(id, name, ic, phoneNo, email, question, answer, pass, registrationDateTime, balance);
                     member.add(memberTemp);
                 }
@@ -110,7 +109,7 @@ class TextFile {
                         + member.get(i).getAnswer() + "|"
                         + member.get(i).getPassword() + "|"
                         + member.get(i).getRegistrationDateTime().format(dateTimeFormatter) + "|"
-                        + member.get(i).getBalance() + "\n" // 添加 balance 字段
+                        + member.get(i).getBalance() + "\n" 
                 );
             }
 
@@ -311,14 +310,14 @@ class TextFile {
                         rentals.add(rental);
 
                     } catch (Exception e) {
-                        // 如果某一行数据坏掉，就跳过
+                     
                         // System.out.println("Error parsing rental data: " + e.getMessage());
                     }
                 }
             }
             // System.out.println("Rentals loaded successfully. Total: " + rentals.size());
         } catch (FileNotFoundException e) {
-            // 不显示任何东西，直接返回空的 rentals 列表
+           
         } catch (IOException e) {
             // System.out.println("Error loading rentals: " + e.getMessage());
         }
