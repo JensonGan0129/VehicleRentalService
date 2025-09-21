@@ -1,4 +1,4 @@
-V0001|BM|Tesla|700.0|Luxury|false|true|Exclusive high-end electric camper
+V0001|BM|Tesla|700.0|Luxury|false|false|Exclusive high-end electric camper
 C0007|BMW|X5 Adventure Van|450.0|Luxury|true|true|Luxury camper with advanced features
 C0020|Chevrolet|Astro Camper|165.0|Standard|true|true|Classic American camper van
 C0008|Hyundai|Starex Camper|190.0|Standard|true|true|Comfortable camper, good for small groups
